@@ -148,6 +148,39 @@ def item_of(obj):
 
 
 # ------------------------------------------------------------------ mods --
+def scan_lang(z, jar, items, entry, depth=0):
+    """Collect named items/blocks from every en_us.json in a jar and its nested jars."""
+    import io
+    for n in z.namelist():
+        m = re.fullmatch(r"assets/([^/]+)/lang/en_us\.json", n)
+        if m:
+            try:
+                lang = json.loads(z.read(n).decode("utf-8-sig", "replace"))
+            except Exception:
+                continue
+            for k, v in lang.items():
+                km = re.fullmatch(r"(item|block)\.([a-z0-9_\-]+)\.([a-z0-9_/\-]+)", k)
+                if km and isinstance(v, str):
+                    iid = km.group(2) + ":" + km.group(3)
+                    items.setdefault(iid, {"name": v, "kind": km.group(1), "jar": jar})
+            continue
+        # every item has an item model, named or not (some mods ship no lang keys)
+        m = re.fullmatch(r"assets/([^/]+)/models/item/([a-z0-9_/\-.]+)\.json", n)
+        if m:
+            items.setdefault(m.group(1) + ":" + m.group(2), {"name": None, "kind": "model", "jar": jar})
+        elif depth < 2 and n.startswith("META-INF/jarjar/") and n.endswith(".jar"):
+            try:
+                with zipfile.ZipFile(io.BytesIO(z.read(n))) as nz:
+                    for toml in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
+                        if toml in nz.namelist():
+                            t = nz.read(toml).decode("utf-8", "replace")
+                            entry.setdefault("nested_mod_ids", []).extend(
+                                re.findall(r'(?m)^\s*modId\s*=\s*"([^"]+)"', t))
+                    scan_lang(nz, jar, items, entry, depth + 1)
+            except zipfile.BadZipFile:
+                pass
+
+
 def read_mods(inst):
     mods = []
     mi = os.path.join(inst, "minecraftinstance.json")
@@ -192,20 +225,8 @@ def read_mods(inst):
                     m = re.search(r"Implementation-Version:\s*(\S+)", mf)
                     if m:
                         entry["version"] = m.group(1)
-                # items/blocks from en_us lang files
-                for n in names:
-                    m = re.fullmatch(r"assets/([^/]+)/lang/en_us\.json", n)
-                    if not m:
-                        continue
-                    try:
-                        lang = json.loads(z.read(n).decode("utf-8-sig", "replace"))
-                    except Exception:
-                        continue
-                    for k, v in lang.items():
-                        km = re.fullmatch(r"(item|block)\.([a-z0-9_\-]+)\.([a-z0-9_/\-]+)", k)
-                        if km and isinstance(v, str):
-                            iid = km.group(2) + ":" + km.group(3)
-                            items.setdefault(iid, {"name": v, "kind": km.group(1), "jar": fn})
+                # items/blocks from en_us lang files, including mods nested in jar-in-jar
+                scan_lang(z, fn, items, entry)
         except zipfile.BadZipFile:
             entry["error"] = "bad zip"
         if entry["version"] and "${" in entry["version"]:

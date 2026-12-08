@@ -2,11 +2,19 @@
 
   analyse   re-extract the three source packs and rebuild the comparison workbook
   check     dependency check of the merged mod set
+  manifest  build pack/manifest.json and docs/mods.md
+  overrides build pack/overrides from the source packs + pack/overlay
+  merges    list shared files still needing a hand merge into pack/overlay
+  ids       check that every item id in pack/overlay scripts exists in the pack
+  quests    build the merged FTB quest book into pack/overrides (after overrides)
+  worldgen  break biome feature-order cycles of the merged mods (after overrides)
+  build     manifest + overrides + worldgen + quests + ids, stopping on any problem
+  package   CurseForge import zip and server pack into dist/ (after build)
 """
 import os
 import sys
 
-from . import compare, depscheck, extract, settings
+from . import build_overrides, compare, depscheck, extract, items, manifest, package, questbook, settings, worldgen
 from .constants import APP_VERSION
 
 
@@ -27,7 +35,31 @@ def check():
     depscheck.main()
 
 
-COMMANDS = {"analyse": analyse, "check": check}
+def merges():
+    rows = build_overrides.pending_merges()
+    for label, rel, add, rem, hits in rows:
+        print("%-12s %-70s +%d -%d  %s" % (label, rel, add, rem, hits[:1]))
+    print("%d file(s) need a merged version in pack/overlay" % len(rows))
+
+
+def build():
+    manifest.build()
+    build_overrides.build()
+    if build_overrides.pending_merges():
+        raise SystemExit("build: shared files still need a merge, see run.bat merges")
+    if worldgen.build():
+        raise SystemExit("build: a biome feature-order cycle is left, see docs/worldgen.md")
+    if questbook.build():
+        raise SystemExit("build: quest book problems, see docs/questbook.md")
+    if items.check_overlay():
+        raise SystemExit("build: unknown item ids in overlay scripts")
+    print("build: pack/ is complete")
+
+
+COMMANDS = {"analyse": analyse, "check": check, "manifest": manifest.build,
+            "overrides": build_overrides.build, "merges": merges,
+            "ids": items.check_overlay, "quests": questbook.build, "worldgen": worldgen.build, "build": build,
+            "package": package.build}
 
 
 def main():

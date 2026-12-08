@@ -83,54 +83,6 @@ def read_jar(path, _depth=0):
     return mods, deps, nested
 
 
-def main_old():
-    insts = sys.argv[1:]
-    chosen = {}  # modid -> (version, jar path, pack)
-    jars = {}
-    for inst in insts:
-        md = os.path.join(inst, "mods")
-        for fn in os.listdir(md):
-            if not fn.endswith(".jar"):
-                continue
-            p = os.path.join(md, fn)
-            try:
-                mods, deps, _ = read_jar(p)
-            except zipfile.BadZipFile:
-                continue
-            key = mods[0][0] if mods else fn
-            prev = jars.get(key)
-            ver = mods[0][1] if mods else ""
-            if prev is None or vtuple(ver) > vtuple(prev[1]):
-                jars[key] = (p, ver, os.path.basename(inst), mods, deps)
-    for key, (p, ver, pack, mods, deps) in jars.items():
-        for mid, v in mods:
-            chosen[mid] = (v, pack)
-    chosen["neoforge"] = ("21.1.268", "loader")
-    chosen["minecraft"] = ("1.21.1", "loader")
-    chosen["java"] = ("21", "loader")
-    problems = 0
-    for key, (p, ver, pack, mods, deps) in sorted(jars.items()):
-        for owner, did, rng, kind in deps:
-            if did in ("forge", "javafml", "fml"):
-                continue
-            if kind == "incompatible":
-                if did in chosen and (not rng or in_range(chosen[did][0], rng)):
-                    print("INCOMPATIBLE: %s (%s) says it breaks with %s %s" % (owner, pack, did, chosen[did][0]))
-                    problems += 1
-                continue
-            if did not in chosen:
-                print("MISSING: %s (%s) needs %s %s" % (owner, pack, did, rng))
-                problems += 1
-            elif not in_range(chosen[did][0], rng):
-                print("RANGE: %s (%s) needs %s %s, merged set has %s from %s" % (owner, pack, did, rng, chosen[did][0], chosen[did][1]))
-                problems += 1
-    print("mods in merged set:", len(jars), "| problems:", problems)
-    for k in ("create", "cobblemon", "kotlinforforge", "sable", "aeronautics", "ponder", "flywheel", "neoforge"):
-        if k in chosen:
-            print("  %s = %s (%s)" % (k, *chosen[k]))
-
-
-
 def pack_set(inst):
     jars, provided = {}, {}
     md = os.path.join(inst, "mods")
@@ -156,18 +108,49 @@ def ok(provided, did, rng, kind):
     return did in provided and in_range(provided[did], rng)
 
 
-def main():
-    insts = sys.argv[1:]
+# Mods whose newest jar breaks another mod at runtime: take this pack's copy instead.
+# Found by test-booting the server; declared version ranges did not catch them.
+PIN = {
+    # Aeronautics' 0.6.3 renamed classes ATM10's Bibliobiomes 1.6.1 loads (RuWoodTypes)
+    "regions_unexplored": ("ATM10", "Bibliobiomes 1.6.1 crashes on 0.6.x"),
+    # Ars Polymorphia 1.0.3 (Aeronautics) mixes into a field 5.13.5 removed; Aeronautics
+    # ships the 5.13.3 it was built for, and every Ars addon accepts >=5.13.1
+    "ars_nouveau": ("Aeronautics", "Ars Polymorphia 1.0.3 crashes on 5.13.5"),
+}
+
+
+def merged_selection(insts, pins=None):
+    """Pick one jar per mod id across the packs: the newest version wins, unless PIN
+    names the pack to take it from.
+
+    pins maps mod id -> instance folder name (callers resolve PIN's labels).
+    Returns (sets, merged_jars) where merged_jars maps mod id ->
+    (pack folder name, version, jar file name, mods, deps, nested).
+    """
+    if pins is None:
+        from . import settings
+        src = settings.load()["sources"]
+        pins = {k: os.path.basename(src[label]) for k, (label, _) in PIN.items()}
     sets = {os.path.basename(i): pack_set(i) for i in insts}
-    # merged: base pack's jars, plus jars whose top mod id the base lacks;
-    # for shared mod ids keep the newest
-    merged_jars, owner_of = {}, {}
+    merged_jars = {}
     for pack, (jars, _) in sets.items():
         for fn, (p, mods, deps, nested) in jars.items():
             key = mods[0][0] if mods else re.sub(r"[-_.]?\d.*", "", fn)
             v = mods[0][1] if mods else fn
+            if key in pins:
+                if pack == pins[key]:
+                    merged_jars[key] = (pack, v, fn, mods, deps, nested)
+                elif key not in merged_jars:
+                    merged_jars[key] = (pack, v, fn, mods, deps, nested)
+                continue
             if key not in merged_jars or vtuple(v) > vtuple(merged_jars[key][1]):
                 merged_jars[key] = (pack, v, fn, mods, deps, nested)
+    return sets, merged_jars
+
+
+def main():
+    insts = sys.argv[1:]
+    sets, merged_jars = merged_selection(insts)
     provided = {}
     for key, (pack, v, fn, mods, deps, nested) in merged_jars.items():
         for mid, mv in mods + nested:

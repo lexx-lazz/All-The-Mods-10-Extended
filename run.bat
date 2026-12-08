@@ -10,6 +10,8 @@ REM          run.bat safety     -> secret / .env hygiene audit
 REM          run.bat deps       -> reinstall dependencies into .venv
 REM          run.bat analyse    -> re-extract the 3 source packs + comparison workbook
 REM          run.bat check      -> dependency check of the merged mod set
+REM          run.bat build      -> manifest + overrides + worldgen fix + quest book + checks
+REM          run.bat package    -> CurseForge zip + server pack into dist\r
 REM
 REM  THIS FILE MUST KEEP CRLF LINE ENDINGS. cmd.exe mis-parses LF-only batch
 REM  files: comments and parenthesised blocks merge, producing errors like
