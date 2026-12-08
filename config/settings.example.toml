@@ -1,0 +1,12 @@
+# Copy to settings.toml and fill in. settings.toml is git-ignored (machine paths).
+
+# CurseForge's Instances folder, e.g. D:/Games/Curse Forge/minecraft/Instances
+instances_dir = ""
+
+# Folder names of the three source packs inside instances_dir
+atm10_instance = ""
+aeronautics_instance = ""
+allthemons_instance = ""
+
+# Folder name for the local ATM10E test instance inside instances_dir
+test_instance = ""
