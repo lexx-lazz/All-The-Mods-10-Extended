@@ -12,7 +12,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "All The Mods 10 Extended",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "ATM10E",
   "files": [
     {
@@ -346,21 +346,6 @@
       "required": true
     },
     {
-      "projectID": 1230590,
-      "fileID": 7577850,
-      "required": true
-    },
-    {
-      "projectID": 1122260,
-      "fileID": 8898574,
-      "required": true
-    },
-    {
-      "projectID": 1122764,
-      "fileID": 7577860,
-      "required": true
-    },
-    {
       "projectID": 522992,
       "fileID": 9137005,
       "required": true
@@ -463,11 +448,6 @@
     {
       "projectID": 623908,
       "fileID": 9435193,
-      "required": true
-    },
-    {
-      "projectID": 1283857,
-      "fileID": 6921832,
       "required": true
     },
     {
@@ -901,11 +881,6 @@
       "required": true
     },
     {
-      "projectID": 709617,
-      "fileID": 7204108,
-      "required": true
-    },
-    {
       "projectID": 1345066,
       "fileID": 8082907,
       "required": true
@@ -958,11 +933,6 @@
     {
       "projectID": 301034,
       "fileID": 7783144,
-      "required": true
-    },
-    {
-      "projectID": 1325482,
-      "fileID": 8741091,
       "required": true
     },
     {
@@ -2781,11 +2751,6 @@
       "required": true
     },
     {
-      "projectID": 653790,
-      "fileID": 6872531,
-      "required": true
-    },
-    {
       "projectID": 653789,
       "fileID": 6872532,
       "required": true
@@ -2858,6 +2823,11 @@
     {
       "projectID": 247921,
       "fileID": 7344742,
+      "required": true
+    },
+    {
+      "projectID": 689467,
+      "fileID": 7221528,
       "required": true
     }
   ],

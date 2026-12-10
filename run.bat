@@ -11,7 +11,9 @@ REM          run.bat deps       -> reinstall dependencies into .venv
 REM          run.bat analyse    -> re-extract the 3 source packs + comparison workbook
 REM          run.bat check      -> dependency check of the merged mod set
 REM          run.bat build      -> manifest + overrides + worldgen fix + quest book + checks
-REM          run.bat package    -> CurseForge zip + server pack into dist\r
+REM          run.bat package    -> CurseForge zip + server pack into dist\
+REM          run.bat polls      -> mod-cut vote as Discord polls (preview / post / results)
+REM          run.bat download   -> pack download page on the Optiplex (setup / publish / check)
 REM
 REM  THIS FILE MUST KEEP CRLF LINE ENDINGS. cmd.exe mis-parses LF-only batch
 REM  files: comments and parenthesised blocks merge, producing errors like
@@ -110,7 +112,7 @@ if /i "%~1"=="test" (
     REM spent, no dependency on the network. Clear real credentials here so a
     REM populated .env can never leak into a test run.
     set "ATM10E_ENV=test"
-    REM set "SOME_API_KEY="
+    set "DISCORD_WEBHOOK_URL="
     !PY! -c "import pytest" >nul 2>nul || !PY! -m pip install --quiet --disable-pip-version-check pytest
     !PY! -m pytest -q
     if errorlevel 1 goto :end_fail
@@ -120,6 +122,20 @@ if /i "%~1"=="test" (
 if /i "%~1"=="safety" (
     REM Run this BEFORE putting any real credential in .env.
     !PY! tools\safety_check.py
+    if errorlevel 1 goto :end_fail
+    goto :end
+)
+
+if /i "%~1"=="download" (
+    REM Needs optiplex = "user@address" in config\settings.toml. setup is interactive (sudo).
+    !PY! tools\download_site.py %2 %3
+    if errorlevel 1 goto :end_fail
+    goto :end
+)
+
+if /i "%~1"=="polls" (
+    REM Needs DISCORD_WEBHOOK_URL in .env to post or read results; preview needs nothing.
+    !PY! tools\discord_polls.py %2 %3 %4
     if errorlevel 1 goto :end_fail
     goto :end
 )
