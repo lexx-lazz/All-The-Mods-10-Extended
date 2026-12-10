@@ -176,6 +176,14 @@ def cut():
         lines = f.read().split("\n")
     gone = ["[%s](" % addons[p]["name"] for p in drop]
     lines = [l for l in lines if not any(l.startswith("| " + g) for g in gone)]
+    listed = "\n".join(lines)
+    missing = [x for x in depscheck.EXTRA.values() if "[%s](" % x["name"] not in listed]
+    if missing and "## Added for ATM10E" in listed:
+        at = next(i for i, l in enumerate(lines) if l.startswith("## Added for ATM10E"))
+        end = next((i for i in range(at + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+        while end > at and not lines[end - 1].startswith("|"):
+            end -= 1
+        lines[end:end] = ["| [%s](%s) | %s | ATM10E |  |  |  |" % (x["name"], x["url"], x["file"]) for x in missing]
     if "## Added for ATM10E" not in "\n".join(lines):
         at = next(i for i, l in enumerate(lines) if l.startswith("## "))
         rows = ["| [%s](%s) | %s | ATM10E |  |  |  |" % (x["name"], x["url"], x["file"]) for x in depscheck.EXTRA.values()]

@@ -14,6 +14,9 @@ Playing all of them means three separate worlds. ATM10E combines them into a sin
   22,000 near-duplicate blocks and slowed loading for no gameplay.
 - **Joining a server works**: the merged pack's registry data is larger than Minecraft's
   packet limit, so ATM10E adds Packet Fixer.
+- **Pre-generated worlds**: Chunky is included, so a server can generate the land ahead of
+  time (`/chunky radius 3000`, `/chunky start`) and exploring loads chunks instead of
+  generating them, without the lag spikes that ~400 biomes and 1,000 structures cause.
 - **Animals still spawn**: Pokémon share the passive mob cap with cows and sheep, so ATM10E
   spawns the overworld's normal animals separately, and Pokémon spawn a little less densely.
 - **World generation that works with all of them**: Terralith and Oh The Biomes We've Gone

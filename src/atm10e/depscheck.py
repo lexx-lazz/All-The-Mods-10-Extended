@@ -128,6 +128,9 @@ EXTRA = {
     689467: dict(fileID=7221528, file="packetfixer-3.3.1-1.20.5-1.21.X-merged.jar", name="Packet Fixer",
                  url="https://www.curseforge.com/minecraft/mc-mods/packet-fixer",
                  reason="the merged pack's join data is over the 2 MiB packet limit; nobody could join"),
+    485681: dict(fileID=6383261, file="Chunky-NeoForge-1.4.23.jar", name="Chunky",
+                 url="https://www.curseforge.com/minecraft/mc-mods/chunky-pregenerator-forge",
+                 reason="pre-generates the world so exploring loads chunks from disk instead of generating them"),
 }
 
 # Mods cut from the merge (mod id -> reason), agreed with Alexei after the 0.1.1 test.
