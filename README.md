@@ -35,6 +35,10 @@ from the AllTheMods team and must not be redistributed publicly.
 
 ## Installing
 
+> **Use the zip under Releases, not Code → Download ZIP.** The green Code button downloads
+> the source files inside an extra folder, which CurseForge can't import ("missing
+> manifest.json"). The release zip has `manifest.json` at its top level.
+
 1. Download `ATM10E-<version>.zip` from the latest release on this repository (or build it
    with `run.bat package`).
 2. In CurseForge, open **Minecraft → Create Custom Profile → Import**, and pick the zip.

@@ -120,6 +120,17 @@ PIN = {
     # Ars Polymorphia 1.0.3 (Aeronautics) mixes into a field 5.13.5 removed; Aeronautics
     # ships the 5.13.3 it was built for, and every Ars addon accepts >=5.13.1
     "ars_nouveau": ("Aeronautics", "Ars Polymorphia 1.0.3 crashes on 5.13.5"),
+    # All the Mons' 1.11.2 patches Complementary r5.10, but the shader packs in the overrides
+    # are ATM10's r5.9.3: the newer patcher shows red SHADER NOT FOUND errors on every launch
+    "euphoria_patcher": ("ATM10", "1.11.2 needs Complementary r5.10; the pack ships r5.9.3"),
+}
+
+# File swaps `run.bat cut` applies to an existing manifest (projectID -> the file to use),
+# mirroring PIN for when the source packs are not installed. `sides` as CurseForge tags it.
+REPLACE = {
+    915902: dict(fileID=8884680, file="EuphoriaPatcher-1.10.5-r5.9.3-neoforge.jar", name="Euphoria Patches",
+                 url="https://www.curseforge.com/minecraft/mc-mods/euphoria-patches", sides=["Client"],
+                 reason="matches the Complementary r5.9.3 shader packs the pack ships"),
 }
 
 
