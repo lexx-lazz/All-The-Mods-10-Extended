@@ -11,12 +11,28 @@ import os
 import shutil
 import zipfile
 
-from . import settings
+from . import depscheck, settings
 from .constants import APP_VERSION
 from .manifest import LOADER
 
 NEOFORGE = LOADER.split("-", 1)[1]
 SERVER_TOPS = ("config", "defaultconfigs", "kubejs", "datapacks")
+
+
+def extra_jar(x):
+    """Local copy of a mod added for ATM10E (no source pack has it), fetched once from
+    CurseForge's CDN into reference/extra-mods/."""
+    p = os.path.join(settings.REFERENCE, "extra-mods", x["file"])
+    if not os.path.exists(p):
+        import urllib.request
+        fid = str(x["fileID"])
+        url = "https://edge.forgecdn.net/files/%s/%s/%s" % (fid[:4], fid[4:].lstrip("0") or "0", x["file"])
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        print("package: downloading %s" % url)
+        urllib.request.urlretrieve(url, p + ".part")
+        zipfile.ZipFile(p + ".part").close()  # refuse anything that is not a jar
+        os.replace(p + ".part", p)
+    return p
 
 
 def chosen_files():
@@ -25,11 +41,20 @@ def chosen_files():
     with open(os.path.join(settings.PACK, "manifest.json"), encoding="utf-8") as f:
         want = {x["projectID"]: x["fileID"] for x in json.load(f)["files"]}
     out = {}
-    for inst in s["sources"].values():
+    insts = [p for p in s["sources"].values() if os.path.exists(os.path.join(p, "minecraftinstance.json"))]
+    if s.get("installed_instance"):
+        from .manifest import installed_instance
+        insts.append(installed_instance())
+    for inst in insts:
         with open(os.path.join(inst, "minecraftinstance.json"), encoding="utf-8") as f:
             for a in json.load(f)["installedAddons"]:
                 if want.get(a["addonID"]) == a["installedFile"]["id"] and a["addonID"] not in out:
                     out[a["addonID"]] = dict(a, _path=os.path.join(inst, "mods", a["installedFile"]["fileNameOnDisk"]))
+    for pid, x in depscheck.EXTRA.items():
+        if want.get(pid) == x["fileID"] and pid not in out:
+            out[pid] = dict(addonID=pid, name=x["name"], webSiteURL=x["url"], _path=extra_jar(x),
+                            installedFile=dict(id=x["fileID"], fileNameOnDisk=x["file"],
+                                               gameVersion=["Client", "Server"]))
     missing = set(want) - set(out)
     if missing:
         raise SystemExit("package: no local copy of %d manifest files: %s" % (len(missing), sorted(missing)[:10]))

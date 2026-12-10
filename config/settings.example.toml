@@ -10,3 +10,10 @@ allthemons_instance = ""
 
 # Folder name for the local ATM10E test instance inside instances_dir
 test_instance = ""
+
+# ssh login of the Optiplex that serves the pack download page, e.g. "user@192.168.0.50"
+optiplex = ""
+
+# Folder name of the CurseForge profile imported from the last ATM10E zip (used by `cut`
+# and `package` when the source packs are not installed)
+installed_instance = ""

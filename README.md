@@ -7,9 +7,15 @@ Playing all of them means three separate worlds. ATM10E combines them into a sin
 
 ## What it is
 
-- **Every mod from all three packs** — about 570 — on Minecraft 1.21.1 / NeoForge, using
+- **Every mod from all three packs**, about 560, on Minecraft 1.21.1 / NeoForge, using
   the newest version of any mod that appears in more than one, except where the newest one
-  crashes another mod (Regions Unexplored and Ars Nouveau use an older version).
+  crashes another mod (Regions Unexplored and Ars Nouveau use an older version). Seven
+  furniture and decoration mods were voted out by the players: together they added about
+  22,000 near-duplicate blocks and slowed loading for no gameplay.
+- **Joining a server works**: the merged pack's registry data is larger than Minecraft's
+  packet limit, so ATM10E adds Packet Fixer.
+- **Animals still spawn**: Pokémon share the passive mob cap with cows and sheep, so ATM10E
+  spawns the overworld's normal animals separately, and Pokémon spawn a little less densely.
 - **World generation that works with all of them**: Terralith and Oh The Biomes We've Gone
   had never shared a pack, and their biomes clashed on the first chunk. ATM10E re-orders
   the few biomes that disagree.
@@ -26,11 +32,13 @@ from the AllTheMods team and must not be redistributed publicly.
 
 ## Installing
 
-1. In CurseForge, open **Minecraft → Create Custom Profile → Import**, and pick the
-   `ATM10E-<version>.zip` from `dist/`.
-2. Give it at least 10 GB of RAM in the profile's settings.
+1. Download `ATM10E-<version>.zip` from the latest release on this repository (or build it
+   with `run.bat package`).
+2. In CurseForge, open **Minecraft → Create Custom Profile → Import**, and pick the zip.
+   CurseForge downloads every mod itself; the zip holds the mod list and the pack's files.
+3. Give it 10–12 GB of RAM in the profile's settings. More than that makes it slower.
 
-The server pack, `ATM10E-<version>-server.zip` in `dist/`, unpacks into a folder with
+The server pack, `ATM10E-<version>-server.zip` from `run.bat package`, unpacks into a folder with
 start scripts for Windows and Linux. The first run installs NeoForge; see its
 `README-server.txt`. Players need the client zip of the same version.
 
@@ -56,6 +64,8 @@ The pack itself lives in `pack/`: `manifest.json` lists every mod by CurseForge 
 `overrides/` holds the configs, KubeJS scripts and quest book that go into the instance.
 `overrides/` is generated: ATM10's files, what only the other two packs ship, and
 `pack/overlay/`, which holds everything written for ATM10E. Edit the overlay, never
-`overrides/`. `docs/` lists every mod (`mods.md`), every source file left out and why
+`overrides/`. Both are committed, so the repository alone is enough to build the import
+zip. `run.bat cut` applies the list of removed mods to the manifest from the installed
+ATM10E profile when the three source packs are not installed. `docs/` lists every mod (`mods.md`), every source file left out and why
 (`overrides-skipped.md`), what the quest book build changed (`questbook.md`) and which
 biomes were re-ordered (`worldgen.md`).

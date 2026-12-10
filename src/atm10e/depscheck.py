@@ -69,6 +69,10 @@ def read_jar(path, _depth=0):
             v = m.group(1) if m else ""
         if mid:
             mods.append((mid.group(1), v))
+    if not mods:
+        # inline-table form: mods = [ { modId = 'mvs', version = '5.1.3', ... } ]
+        for m in re.finditer(r"\{\s*modId\s*=\s*['\"]([^'\"]+)['\"](?:[^}]*?version\s*=\s*['\"]([^'\"]*)['\"])?", t):
+            mods.append((m.group(1), m.group(2) or ""))
     deps = []
     for m in re.finditer(r'(?ms)^\s*\[\[dependencies\.([^\]]+)\]\](.*?)(?=^\s*\[|\Z)', t):
         owner, blk = m.group(1).strip().strip('"'), m.group(2)
@@ -119,6 +123,27 @@ PIN = {
 }
 
 
+# Mods none of the three packs has, added for ATM10E: CurseForge project ID -> the file.
+EXTRA = {
+    689467: dict(fileID=7221528, file="packetfixer-3.3.1-1.20.5-1.21.X-merged.jar", name="Packet Fixer",
+                 url="https://www.curseforge.com/minecraft/mc-mods/packet-fixer",
+                 reason="the merged pack's join data is over the 2 MiB packet limit; nobody could join"),
+}
+
+# Mods cut from the merge (mod id -> reason), agreed with Alexei after the 0.1.1 test.
+# Never a mod a quest names, or one such a mod requires.
+CUT = {
+    # voted out in the Discord poll (2026-12-10); none is needed by a quest
+    "bibliowoods": "Bibliocraft furniture in every modded wood: 10,833 blocks+items",
+    "bibliobiomes": "Bibliocraft furniture in biome-mod woods: 9,577 blocks+items",
+    "bibliocraft": "furniture covered by Handcrafted, MrCrayfish and Macaw's",
+    "dyenamicsandfriends": "other mods' blocks in 16 extra colours: 2,053 blocks+items",
+    "xycraft_override": "alternative vanilla textures",
+    "chromacarvings": "coloured pumpkins and snowmen",
+    "epitaphs": "second grave mod; Corail Tombstone stays",
+}
+
+
 def merged_selection(insts, pins=None):
     """Pick one jar per mod id across the packs: the newest version wins, unless PIN
     names the pack to take it from.
@@ -137,6 +162,8 @@ def merged_selection(insts, pins=None):
         for fn, (p, mods, deps, nested) in jars.items():
             key = mods[0][0] if mods else re.sub(r"[-_.]?\d.*", "", fn)
             v = mods[0][1] if mods else fn
+            if key in CUT:
+                continue
             if key in pins:
                 if pack == pins[key]:
                     merged_jars[key] = (pack, v, fn, mods, deps, nested)

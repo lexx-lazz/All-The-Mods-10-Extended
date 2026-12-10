@@ -10,6 +10,8 @@
   worldgen  break biome feature-order cycles of the merged mods (after overrides)
   build     manifest + overrides + worldgen + quests + ids, stopping on any problem
   package   CurseForge import zip and server pack into dist/ (after build)
+  cut       apply the CUT list and added mods to pack/manifest.json from the installed
+            ATM10E profile, for when the three source packs are not installed
 """
 import os
 import sys
@@ -59,7 +61,7 @@ def build():
 COMMANDS = {"analyse": analyse, "check": check, "manifest": manifest.build,
             "overrides": build_overrides.build, "merges": merges,
             "ids": items.check_overlay, "quests": questbook.build, "worldgen": worldgen.build, "build": build,
-            "package": package.build}
+            "package": package.build, "cut": manifest.cut}
 
 
 def main():

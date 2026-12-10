@@ -6,6 +6,7 @@ minecraftinstance.json of the pack it came from.
 """
 import json
 import os
+import re
 
 from . import depscheck, settings
 from .constants import APP_VERSION
@@ -55,6 +56,9 @@ def build():
                                           mod_ids=[m[0] for m in mods])
     if missing:
         raise SystemExit("jars with no CurseForge record: %s" % missing)
+    for pid, x in depscheck.EXTRA.items():
+        chosen[pid] = dict(projectID=pid, fileID=x["fileID"], name=x["name"], url=x["url"],
+                                version=x["file"], file=x["file"], source="ATM10E", mod_ids=[])
 
     manifest = {
         "minecraft": {"version": MC, "modLoaders": [{"id": LOADER, "primary": True}],
@@ -78,7 +82,9 @@ def build():
     groups = {}
     for c in chosen.values():
         have = [l for l in order if l in presence.get(c["projectID"], {})]
-        if len(have) == 3:
+        if c["source"] == "ATM10E":
+            g = "Added for ATM10E"
+        elif len(have) == 3:
             g = "In all three packs"
         elif have == ["ATM10"]:
             g = "From ATM10 only"
@@ -108,3 +114,85 @@ def build():
         f.write("\n".join(lines))
     print("manifest: %d mods (%s) -> pack/manifest.json, docs/mods.md" % (
         len(chosen), ", ".join("%s %d" % (g, len(v)) for g, v in sorted(groups.items()))))
+
+
+def installed_instance():
+    """The CurseForge instance imported from the last ATM10E zip: it holds every jar the
+    current pack/manifest.json names, so cuts can be applied without the three source packs."""
+    s = settings.load()
+    name = s.get("installed_instance", "").strip()
+    if not name:
+        raise SystemExit('Set installed_instance = "<folder>" in config/settings.toml (the imported ATM10E profile).')
+    return os.path.join(s["instances_dir"], name)
+
+
+def cut():
+    """Apply depscheck.CUT and depscheck.EXTRA to the existing pack/manifest.json, using the
+    jars of the installed ATM10E instance. For when the source packs are not installed;
+    `run.bat build` does the same thing from the sources."""
+    inst = installed_instance()
+    path = os.path.join(settings.PACK, "manifest.json")
+    with open(path, encoding="utf-8") as f:
+        man = json.load(f)
+    with open(os.path.join(inst, "minecraftinstance.json"), encoding="utf-8") as f:
+        addons = {a["addonID"]: a for a in json.load(f)["installedAddons"]}
+
+    jar_ids, deps_of = {}, {}
+    for x in man["files"]:
+        a = addons.get(x["projectID"])
+        if a is None:
+            continue
+        p = os.path.join(inst, "mods", a["installedFile"]["fileNameOnDisk"])
+        if os.path.exists(p):
+            mods, deps, _ = depscheck.read_jar(p)
+            jar_ids[x["projectID"]] = {m[0] for m in mods}
+            deps_of[x["projectID"]] = {d[1] for d in deps if d[3] == "required"}
+
+    drop = {pid for pid, ids in jar_ids.items() if ids & set(depscheck.CUT)}
+    found = set().union(*(jar_ids[p] for p in drop)) & set(depscheck.CUT) if drop else set()
+    left = set().union(*(jar_ids[p] for p in jar_ids if p not in drop))
+    if set(depscheck.CUT) - found:
+        # already cut on an earlier run, or a typo in CUT: either way nothing ships it
+        print("cut: not in the pack (already cut?): %s" % ", ".join(sorted(set(depscheck.CUT) - found)))
+    broken = sorted("%s needs %s" % (addons[p]["name"], d) for p in jar_ids if p not in drop
+                    for d in deps_of[p] & set(depscheck.CUT) if d not in left)
+    if broken:
+        raise SystemExit("cut: a kept mod requires a cut one: %s" % broken)
+
+    files = [x for x in man["files"] if x["projectID"] not in drop]
+    have = {x["projectID"] for x in files}
+    for pid, x in depscheck.EXTRA.items():
+        if pid not in have:
+            files.append({"projectID": pid, "fileID": x["fileID"], "required": True})
+    man["files"] = files
+    man["version"] = APP_VERSION
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=2)
+        f.write("\n")
+
+    # keep docs/mods.md in step: drop the cut rows, list the added mods
+    mp = os.path.join(settings.ROOT, "docs", "mods.md")
+    with open(mp, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    gone = ["[%s](" % addons[p]["name"] for p in drop]
+    lines = [l for l in lines if not any(l.startswith("| " + g) for g in gone)]
+    if "## Added for ATM10E" not in "\n".join(lines):
+        at = next(i for i, l in enumerate(lines) if l.startswith("## "))
+        rows = ["| [%s](%s) | %s | ATM10E |  |  |  |" % (x["name"], x["url"], x["file"]) for x in depscheck.EXTRA.values()]
+        lines[at:at] = ["## Added for ATM10E (%d)" % len(rows), "",
+                        "| Mod | Version | Version from | ATM10 | Aeronautics | All the Mons |",
+                        "|---|---|---|:-:|:-:|:-:|"] + rows + [""]
+    for i, l in enumerate(lines):  # section counts follow the rows that are left
+        if l.startswith("## "):
+            n = 0
+            for r in lines[i + 1:]:
+                if r.startswith("## "):
+                    break
+                n += r.startswith("| [")
+            lines[i] = re.sub(r"\(\d+\)$", "(%d)" % n, l)
+    text = "\n".join(lines)
+    text = re.sub(r"\d+ mods, Minecraft", "%d mods, Minecraft" % len(files), text, count=1)
+    with open(mp, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("cut: removed %d (%s), %d mods now -> pack/manifest.json, docs/mods.md" % (
+        len(drop), ", ".join(sorted(addons[p]["name"] for p in drop)), len(files)))

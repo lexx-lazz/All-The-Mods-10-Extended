@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATM10E mod cuts</title>
+<meta name="claude:search" content="A review sheet for trimming a large Minecraft modpack. Each mod that no quest uses is listed with what it adds, how many blocks, items and structures it registers, and a short verdict, and each gets Keep or Cut buttons. A running tally shows how much the cuts save, and a Copy button exports the choices. Looks like a game inventory screen, with a grass-green header and pixel-style headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a judging sheet, dense and ordered, a little playful in the lettering
+   IDEA a Minecraft inventory screen: slots of mods you keep or throw out
+   PICTURE bar rows in the grass band showing which mods carry the weight (blocks+items, structures)
+   COLOUR grass green band, stone ground, redstone red for Cut, diamond teal for Keep
+   TYPE Pixelify Sans display + Inter text
+   LAYOUT laptop: title + tally across, two bar panels side by side, then sticky toolbar and grouped rows; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#161514);--panel:light-dark(#ffffff,#211f1d);--ink:light-dark(#1b1a18,#ecebe7);--mute:light-dark(#5d5a55,#a8a39b);--line:light-dark(#d3d0c9,#36332f);--grass:light-dark(#4f8a2c,#2f5a19);--grassdk:light-dark(#3c6c20,#24470f);--onG:#ffffff;--red:light-dark(#b82a17,#ff6b55);--teal:light-dark(#0f7f78,#3fd0c9);--bar:light-dark(#ffffff,#d9f2c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Pixelify Sans",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+h2{font-size:26px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--grass);color:var(--onG)}
+.lede{max-width:62ch;margin:12px 0 0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:22px 0 0}
+.fig1{background:var(--grassdk);padding:12px 14px;border:2px solid rgba(0,0,0,.25)}
+.fig1 b{display:block;font:700 28px/1.1 "Pixelify Sans",Inter,sans-serif;white-space:nowrap}
+.fig1 span{font-size:14px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+.chart h3{margin:0 0 10px;font-size:16px;font-weight:700}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:5px 0;cursor:pointer;background:none;border:0;color:inherit;padding:0;text-align:left;width:100%;font-family:inherit}
+.br .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .t{height:16px;background:rgba(0,0,0,.18)}
+.br .t i{display:block;height:100%;background:var(--bar)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.br:hover .n,.br:focus-visible .n{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:2px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.tally{font-weight:600;flex:1 1 22em}
+.tally em{font-style:normal;color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button.f,button.act{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.act.main{background:var(--grass);color:var(--onG);border-color:var(--grassdk)}
+input#q{font:16px Inter,sans-serif;min-height:40px;padding:0 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:14em}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grp{margin-top:34px}
+.grp p.d{margin:6px 0 12px;color:var(--mute);max-width:70ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 13em 9.5em;gap:8px 18px;align-items:center;background:var(--panel);border:2px solid var(--line);padding:12px 14px;margin-top:-2px}
+.row.cut{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--panel));position:relative;z-index:1}
+.row.keep{border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}
+.nm{font-weight:700}
+.nm a{text-decoration-thickness:1px;text-underline-offset:3px}
+.meta{font-size:13px;color:var(--mute);margin-top:2px}
+.note{margin-top:4px;font-size:15px}
+.lean{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;margin-left:6px;border:1.5px solid currentColor;vertical-align:1px;white-space:nowrap}
+.lean.cut{color:var(--red)}.lean.keep{color:var(--teal)}.lean.call{color:var(--mute)}
+.warn{font-size:13px;margin-top:4px;color:var(--mute)}
+.st{font-size:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.st b{color:var(--ink);font-weight:600}
+.dec{display:flex;gap:0}
+.dec button{flex:1;font:700 14px Inter,sans-serif;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.dec button+button{margin-left:-2px}
+.dec button.k[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dec button.c[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.empty{color:var(--mute);padding:20px 0}
+.out{margin-top:40px}
+.out textarea{width:100%;min-height:9em;font:14px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:10px}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.charts{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.st{order:3}}
+@media(prefers-reduced-motion:no-preference){.br .t i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1 id="title">Most of the weight sits in a handful of mods</h1>
+  <p class="lede" id="lede">These are the mods no quest uses and no quest mod needs; everything a quest touches stays. Mark each one Keep or Cut, then copy your list back to Claude.</p>
+  <div class="figs" id="figs"></div>
+  <div class="charts">
+    <div class="chart"><h3>Blocks and items each one adds</h3><div id="c1"></div></div>
+    <div class="chart"><h3>Structure types each one adds</h3><div id="c2"></div></div>
+  </div>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="tally" id="tally" aria-live="polite"></div>
+  <div class="seg" id="filters">
+    <button class="f" data-f="all" aria-pressed="true">All</button>
+    <button class="f" data-f="lean-cut" aria-pressed="false">I'd cut</button>
+    <button class="f" data-f="open" aria-pressed="false">Undecided</button>
+    <button class="f" data-f="cut" aria-pressed="false">Marked cut</button>
+  </div>
+  <input id="q" type="search" placeholder="Find a mod" aria-label="Find a mod">
+  <button class="act" id="takeLean">Cut everything I'd cut</button>
+  <button class="act main" id="copy">Copy my list</button>
+</div></div>
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <div id="list"></div>
+  <section class="out">
+    <h2>Your list</h2>
+    <p class="small" id="copied">Copy this and paste it into the chat. Undecided mods stay in the pack.</p>
+    <textarea id="txt" readonly aria-label="Your keep and cut list"></textarea>
+  </section>
+</div></main>
+<script>
+{
+const D=/*DATA*/null;
+const KEY="atm10e-cuts-v1";
+let dec={};
+try{dec=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){dec={}}
+let filt="all",q="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("en-US");
+const short=n=>n.replace(/ \(NeoForge\).*$/,"").replace(/ \[.*$/,"").replace(/ \(.*\)$/,"");
+const byId=Object.fromEntries(D.rows.map(r=>[r.id,r]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(dec))}catch(e){}};
+const leanTxt={cut:"I'd cut",call:"Your call",keep:"I'd keep"};
+
+const cand=D.rows.reduce((a,r)=>a+r.entries,0);
+document.getElementById("figs").innerHTML=[
+  [fmt(D.mods),"mods in the pack"],
+  [fmt(D.keep),"stay because a quest uses them"],
+  [fmt(D.rows.length),"left for you to judge"],
+  [Math.round(cand/D.total*100)+"%","of all blocks and items are in those"]
+].map(([b,s])=>`<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+function bars(el,key,n){
+  const top=[...D.rows].sort((a,b)=>b[key]-a[key]).slice(0,n).filter(r=>r[key]>0);
+  const max=top[0]?top[0][key]:1;
+  el.innerHTML=top.map(r=>`<button class="br" data-go="${esc(r.id)}"><span class="n">${esc(short(r.name))}</span><span class="t"><i style="width:${(r[key]/max*100).toFixed(1)}%"></i></span><span class="v">${fmt(r[key])}</span></button>`).join("");
+}
+bars(document.getElementById("c1"),"entries",9);
+bars(document.getElementById("c2"),"st",9);
+
+function visible(r){
+  if(q&&!(r.name+" "+r.note).toLowerCase().includes(q))return false;
+  if(filt==="lean-cut")return r.lean==="cut";
+  if(filt==="open")return !dec[r.id];
+  if(filt==="cut")return dec[r.id]==="cut";
+  return true;
+}
+function rowHtml(r){
+  const d=dec[r.id]||"";
+  const st=[];
+  if(r.entries)st.push(`<b>${fmt(r.entries)}</b> blocks+items`);
+  if(r.st)st.push(`<b>${fmt(r.st)}</b> structures`);
+  if(r.bio)st.push(`<b>${fmt(r.bio)}</b> biomes`);
+  if(r.ent)st.push(`<b>${fmt(r.ent)}</b> mob types`);
+  const warn=[];
+  if(r.takes.length)warn.push("Cutting it also removes: "+r.takes.map(esc).join(", "));
+  if(r.js)warn.push(`Named in ${r.js} pack script${r.js>1?"s":""}; Claude cleans those up`);
+  return `<div class="row ${d}" id="r-${esc(r.id)}">
+    <div><div class="nm">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}<span class="lean ${r.lean}">${leanTxt[r.lean]}</span></div>
+    <div class="meta">From ${esc(r.packs)}</div>
+    <div class="note">${esc(r.note)}</div>${warn.length?`<div class="warn">${warn.join(". ")}.</div>`:""}</div>
+    <div class="st">${st.join("<br>")||"Almost nothing"}</div>
+    <div class="dec" role="group" aria-label="Decision for ${esc(r.name)}">
+      <button class="k" data-id="${esc(r.id)}" data-v="keep" aria-pressed="${d==="keep"}">Keep</button>
+      <button class="c" data-id="${esc(r.id)}" data-v="cut" aria-pressed="${d==="cut"}">Cut</button>
+    </div></div>`;
+}
+function render(){
+  const L=document.getElementById("list");
+  const html=D.groups.map(g=>{
+    const rs=D.rows.filter(r=>r.g===g.k&&visible(r)).sort((a,b)=>(b.entries+b.st*40)-(a.entries+a.st*40));
+    if(!rs.length)return "";
+    return `<section class="grp"><h2>${esc(g.t)}</h2><p class="d">${esc(g.d)}</p>${rs.map(rowHtml).join("")}</section>`;
+  }).join("");
+  L.innerHTML=html||`<p class="empty">No mods match. Clear the search or pick another filter.</p>`;
+  tally();
+}
+function tally(){
+  const cut=D.rows.filter(r=>dec[r.id]==="cut");
+  const keep=D.rows.filter(r=>dec[r.id]==="keep").length;
+  const e=cut.reduce((a,r)=>a+r.entries,0),s=cut.reduce((a,r)=>a+r.st,0),b=cut.reduce((a,r)=>a+r.bio,0);
+  document.getElementById("tally").innerHTML=cut.length
+    ?`Cutting <em>${cut.length}</em> mods: −${fmt(e)} blocks+items (${(e/D.total*100).toFixed(0)}% of the pack), −${fmt(s)} structures, −${fmt(b)} biomes. ${keep} kept, ${D.rows.length-cut.length-keep} undecided.`
+    :`Nothing marked yet. ${keep} kept, ${D.rows.length-keep} undecided.`;
+  const lines=["ATM10E cuts ("+cut.length+"):"].concat(cut.map(r=>"- "+r.name+"  ["+r.id+"]"));
+  const kept=D.rows.filter(r=>dec[r.id]==="keep");
+  if(kept.length)lines.push("","Keep ("+kept.length+"):",...kept.map(r=>"- "+r.name));
+  document.getElementById("txt").value=lines.join("\n");
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest(".dec button");
+  if(b){const id=b.dataset.id,v=b.dataset.v;dec[id]=dec[id]===v?undefined:v;if(!dec[id])delete dec[id];save();
+    const row=document.getElementById("r-"+id);if(row){row.outerHTML=rowHtml(byId[id]);}tally();return}
+  const f=ev.target.closest("button.f");
+  if(f){filt=f.dataset.f;document.querySelectorAll("button.f").forEach(x=>x.setAttribute("aria-pressed",x===f));render();return}
+  const g=ev.target.closest(".br");
+  if(g){filt="all";q="";document.getElementById("q").value="";document.querySelectorAll("button.f").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));render();
+    const el=document.getElementById("r-"+g.dataset.go);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.querySelector(".dec button").focus({preventScroll:true})}}
+});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+document.getElementById("takeLean").addEventListener("click",()=>{D.rows.forEach(r=>{if(r.lean==="cut"&&!dec[r.id])dec[r.id]="cut"});save();render()});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const t=document.getElementById("txt"),msg=document.getElementById("copied");
+  try{await navigator.clipboard.writeText(t.value);msg.textContent="Copied. Paste it into the chat."}
+  catch(e){t.focus();t.select();msg.textContent="Your browser blocked copying: the text is selected, press Ctrl+C."}
+});
+render();
+}
+</script>
+</body>
+</html>
