@@ -160,6 +160,11 @@ def cut():
         raise SystemExit("cut: a kept mod requires a cut one: %s" % broken)
 
     files = [x for x in man["files"] if x["projectID"] not in drop]
+    for x in files:
+        r = depscheck.REPLACE.get(x["projectID"])
+        if r and x["fileID"] != r["fileID"]:
+            print("cut: %s -> %s" % (r["name"], r["file"]))
+            x["fileID"] = r["fileID"]
     have = {x["projectID"] for x in files}
     for pid, x in depscheck.EXTRA.items():
         if pid not in have:
@@ -198,6 +203,12 @@ def cut():
                     break
                 n += r.startswith("| [")
             lines[i] = re.sub(r"\(\d+\)$", "(%d)" % n, l)
+    for r in depscheck.REPLACE.values():  # show the swapped file's version in its row
+        for i, l in enumerate(lines):
+            if l.startswith("| [%s](" % r["name"]):
+                cells = l.split(" | ")
+                cells[1] = re.sub(r"^[^-]+-|-neoforge\.jar$|\.jar$", "", r["file"])
+                lines[i] = " | ".join(cells)
     text = "\n".join(lines)
     text = re.sub(r"\d+ mods, Minecraft", "%d mods, Minecraft" % len(files), text, count=1)
     with open(mp, "w", encoding="utf-8") as f:

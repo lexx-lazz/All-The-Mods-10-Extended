@@ -8,6 +8,7 @@ registers no blocks or recipes (a content mod is never left off the server).
 import html
 import json
 import os
+import re
 import shutil
 import zipfile
 
@@ -50,11 +51,11 @@ def chosen_files():
             for a in json.load(f)["installedAddons"]:
                 if want.get(a["addonID"]) == a["installedFile"]["id"] and a["addonID"] not in out:
                     out[a["addonID"]] = dict(a, _path=os.path.join(inst, "mods", a["installedFile"]["fileNameOnDisk"]))
-    for pid, x in depscheck.EXTRA.items():
+    for pid, x in list(depscheck.EXTRA.items()) + list(depscheck.REPLACE.items()):
         if want.get(pid) == x["fileID"] and pid not in out:
             out[pid] = dict(addonID=pid, name=x["name"], webSiteURL=x["url"], _path=extra_jar(x),
                             installedFile=dict(id=x["fileID"], fileNameOnDisk=x["file"],
-                                               gameVersion=["Client", "Server"]))
+                                               gameVersion=x.get("sides", ["Client", "Server"])))
     missing = set(want) - set(out)
     if missing:
         raise SystemExit("package: no local copy of %d manifest files: %s" % (len(missing), sorted(missing)[:10]))
@@ -196,7 +197,22 @@ def server_pack(files):
     return out, left
 
 
+def stamp_version():
+    """Better Compatibility Checker shows the pack name and version in the title bar, the menu
+    and the server list, and warns on a client/server mismatch: keep it equal to APP_VERSION."""
+    for rel in ("overlay", "overrides"):
+        p = os.path.join(settings.PACK, rel, "config", "bcc-common.toml")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                t = f.read()
+            t2 = re.sub(r'(?m)^(\s*modpackVersion\s*=\s*)".*"', r'\g<1>"%s"' % APP_VERSION, t)
+            if t2 != t:
+                with open(p, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(t2)
+
+
 def build():
+    stamp_version()
     files = chosen_files()
     curseforge_zip(files)
     _, left = server_pack(files)
