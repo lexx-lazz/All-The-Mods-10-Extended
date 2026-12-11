@@ -1,3 +1,9 @@
 {
-  "item.atm10e.aeronautic_core": "Aeronautic Core"
+  "item.atm10e.aeronautic_core": "Aeronautic Core",
+  "item.atm10e.extended_atm_star": "Extended ATM Star",
+  "item.atm10e.flight_computer": "Flight Computer",
+  "item.atm10e.ion_drive": "Ion Drive",
+  "item.atm10e.levitation_matrix": "Levitation Matrix",
+  "item.atm10e.power_plant": "Power Plant",
+  "item.atm10e.stabilizer_array": "Gyro Stabilizer Array"
 }

@@ -37,27 +37,146 @@ ServerEvents.recipes(allthemods => {
     "result": { "count": 1, "id": "justdirethings:upgrade_flight" }
   }).id('atm10e:justdirethings/upgrade_flight_unstable')
 
-  // ---- Aeronautic Core: Aeronautics' part of the Extended ATM Star ----
-  // Late-game flight parts from each airship mod around an Unobtainium frame
+  // ---- Aeronautic Core: Aeronautics' capstone (Chapter 5), five components then the Core ----
+  // Levitation Matrix (lift): pearlescent levitite and gyroscopic propeller bearings round Allthemodium
   allthemods.custom({
     "type": "create:mechanical_crafting",
     "accept_mirrored": false,
     "category": "misc",
     "key": {
       "L": { "item": "aeronautics:pearlescent_levitite" },
+      "B": { "item": "aeronautics:gyroscopic_propeller_bearing" },
+      "P": { "tag": "c:plates/allthemodium" },
+      "A": { "tag": "c:storage_blocks/allthemodium" }
+    },
+    "pattern": [
+      " L L ",
+      "LBPBL",
+      " PAP ",
+      "LBPBL",
+      " L L "
+    ],
+    "result": { "count": 1, "id": "atm10e:levitation_matrix" },
+    "show_notification": true
+  }).id('atm10e:levitation_matrix')
+
+  // Gyro Stabilizer Array (stability): gyroscopes, stepper servos and gimbal sensors round Vibranium
+  allthemods.custom({
+    "type": "create:mechanical_crafting",
+    "accept_mirrored": false,
+    "category": "misc",
+    "key": {
       "G": { "item": "simulated:gyroscopic_mechanism" },
+      "Y": { "item": "aeroworks:gyroscope" },
+      "R": { "item": "aeroworks:stepper_servo" },
+      "S": { "item": "simulated:gimbal_sensor" },
+      "V": { "tag": "c:plates/vibranium" }
+    },
+    "pattern": [
+      " GYG ",
+      "GRSRG",
+      "YSVSY",
+      "GRSRG",
+      " GYG "
+    ],
+    "result": { "count": 1, "id": "atm10e:stabilizer_array" },
+    "show_notification": true
+  }).id('atm10e:stabilizer_array')
+
+  // Ion Drive (thrust): ion and RCS thrusters, vector thrusters and Tier 4 propulsion round Unobtainium
+  allthemods.custom({
+    "type": "create:mechanical_crafting",
+    "accept_mirrored": false,
+    "category": "misc",
+    "key": {
       "I": { "item": "createpropulsion:ion_thruster" },
-      "U": { "tag": "c:plates/unobtainium" },
-      "S": { "item": "createthrusters:propulsion_upgrade_t4" },
-      "P": { "item": "aeronautics:smart_propeller" },
-      "E": { "item": "simulated:engine_assembly" }
+      "T": { "item": "createthrusters:rcs_thruster" },
+      "U": { "item": "createthrusters:propulsion_upgrade_t4" },
+      "X": { "item": "createpropulsion:vector_thruster" },
+      "K": { "item": "createpropulsion:platinum_sheet" },
+      "N": { "tag": "c:plates/unobtainium" }
+    },
+    "pattern": [
+      " KIK ",
+      "KXUXK",
+      "ITNTI",
+      "KXUXK",
+      " KIK "
+    ],
+    "result": { "count": 1, "id": "atm10e:ion_drive" },
+    "show_notification": true
+  }).id('atm10e:ion_drive')
+
+  // Flight Computer (guidance): computation mechanisms, advanced navigation tables and sensors
+  allthemods.custom({
+    "type": "create:mechanical_crafting",
+    "accept_mirrored": false,
+    "category": "misc",
+    "key": {
+      "C": { "item": "createthrusters:computation_mechanism" },
+      "N": { "item": "createthrusters:advanced_navigation_table" },
+      "A": { "item": "simulated:altitude_sensor" },
+      "V": { "item": "simulated:velocity_sensor" },
+      "L": { "item": "simulated:laser_sensor" },
+      "D": { "item": "aeroworks:control_desk" },
+      "P": { "item": "allthemodium:vibranium_allthemodium_alloy_ingot" }
+    },
+    "pattern": [
+      " CAC ",
+      "CLNLC",
+      "VDPDV",
+      "CLNLC",
+      " CAC "
+    ],
+    "result": { "count": 1, "id": "atm10e:flight_computer" },
+    "show_notification": true
+  }).id('atm10e:flight_computer')
+
+  // Power Plant (power): engine assemblies, industrial motors, alternators and burners
+  allthemods.custom({
+    "type": "create:mechanical_crafting",
+    "accept_mirrored": false,
+    "category": "misc",
+    "key": {
+      "S": { "item": "createpropulsion:stirling_engine" },
+      "E": { "item": "simulated:engine_assembly" },
+      "M": { "item": "createthrusters:industrial_motor" },
+      "A": { "item": "createthrusters:alternator" },
+      "B": { "item": "aeronautics:adjustable_burner" },
+      "O": { "item": "createthrusters:fuel_oxidizer" },
+      "U": { "item": "allthemodium:unobtainium_allthemodium_alloy_ingot" }
+    },
+    "pattern": [
+      " SES ",
+      "SMAMS",
+      "BOUOB",
+      "SMAMS",
+      " SES "
+    ],
+    "result": { "count": 1, "id": "atm10e:power_plant" },
+    "show_notification": true
+  }).id('atm10e:power_plant')
+
+  // The Aeronautic Core: all five components round an Unobtainium-Vibranium heart
+  allthemods.custom({
+    "type": "create:mechanical_crafting",
+    "accept_mirrored": false,
+    "category": "misc",
+    "key": {
+      "L": { "item": "atm10e:levitation_matrix" },
+      "G": { "item": "atm10e:stabilizer_array" },
+      "I": { "item": "atm10e:ion_drive" },
+      "F": { "item": "atm10e:flight_computer" },
+      "P": { "item": "atm10e:power_plant" },
+      "W": { "item": "aeronautics:smart_propeller" },
+      "X": { "item": "allthemodium:unobtainium_vibranium_alloy_ingot" }
     },
     "pattern": [
       "  L  ",
-      " GIG ",
-      "PUSUP",
-      " GEG ",
-      "  L  "
+      " WXW ",
+      "GXPXI",
+      " WXW ",
+      "  F  "
     ],
     "result": { "count": 1, "id": "atm10e:aeronautic_core" },
     "show_notification": true

@@ -1,0 +1,408 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "chapter_5_aeronautic_core"
+	group: "2084F3F6FB861C5B"
+	icon: {
+		id: "atm10e:aeronautic_core"
+	}
+	id: "2FED56C301C7BD9D"
+	images: [
+		{
+			height: 2.0d
+			id: "1E99AE92B14B23A4"
+			image: "atm10e:textures/questpics/chapter_5.png"
+			rotation: 0.0d
+			width: 12.4d
+			x: 0.0d
+			y: -15.75d
+		}
+		{
+			height: 2.0d
+			id: "7A35404EFFCAEC65"
+			image: "atm10e:textures/questpics/aeronautic_core_title.png"
+			rotation: 0.0d
+			width: 20.8d
+			x: 0.0d
+			y: -13.25d
+		}
+		{
+			height: 4.0d
+			id: "72EA67EEEFFD19FF"
+			image: "atm10e:textures/questpics/aeronautic_core_recipe.png"
+			rotation: 0.0d
+			width: 20.5d
+			x: 0.0d
+			y: 13.75d
+		}
+	]
+	order_index: 4
+	progression_mode: "flexible"
+	quests: [
+		{
+			id: "0F6B710CA546F993"
+			shape: "hexagon"
+			size: 4.5d
+			x: 0.00d
+			y: 0.00d
+			tasks: [
+				{
+					id: "50D593927097A764"
+					item: {
+						count: 1
+						id: "atm10e:aeronautic_core"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6DCE3B61F9A3F5EC"
+					item: {
+						count: 1
+						id: "allthemodium:allthemodium_block"
+					}
+					type: "item"
+				}
+				{
+					id: "40B087F6D6F872CF"
+					item: {
+						count: 1
+						id: "allthemodium:vibranium_block"
+					}
+					type: "item"
+				}
+				{
+					id: "3E0FA01093E33FF4"
+					item: {
+						count: 1
+						id: "allthemodium:unobtainium_block"
+					}
+					type: "item"
+				}
+				{
+					id: "43421CFCD619D2EE"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			dependencies: [
+				"4625B61042360965"
+				"3B62BBCC06275CD3"
+				"14FCA609509E0D0F"
+				"125131E0A479CD47"
+				"450D67A12A3382FE"
+			]
+		}
+		{
+			id: "3151D3A7B4EDCAA3"
+			shape: "circle"
+			size: 1.5d
+			x: -2.75d
+			y: -10.25d
+			tasks: [
+				{
+					id: "48AD5E006A00ECF0"
+					item: {
+						count: 1
+						id: "aeronautics:pearlescent_levitite"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "59828A75C454B333"
+			shape: "circle"
+			size: 1.5d
+			x: 2.75d
+			y: -10.25d
+			tasks: [
+				{
+					id: "6BFAA959EDF03900"
+					item: {
+						count: 1
+						id: "aeronautics:gyroscopic_propeller_bearing"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "4625B61042360965"
+			shape: "rsquare"
+			size: 2.5d
+			x: 0.00d
+			y: -6.50d
+			tasks: [
+				{
+					id: "735CEBCFA78E8159"
+					item: {
+						count: 1
+						id: "atm10e:levitation_matrix"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"3151D3A7B4EDCAA3"
+				"59828A75C454B333"
+			]
+			rewards: [
+				{
+					id: "2666A275D4369C79"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+		}
+		{
+			id: "7762344BB246537F"
+			shape: "circle"
+			size: 1.5d
+			x: 8.75d
+			y: -5.75d
+			tasks: [
+				{
+					id: "424735F39F00F3AF"
+					item: {
+						count: 1
+						id: "simulated:gyroscopic_mechanism"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "43E232149C73E75A"
+			shape: "circle"
+			size: 1.5d
+			x: 10.50d
+			y: -0.50d
+			tasks: [
+				{
+					id: "0D311DC70FF6DC88"
+					item: {
+						count: 1
+						id: "aeroworks:stepper_servo"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "3B62BBCC06275CD3"
+			shape: "rsquare"
+			size: 2.5d
+			x: 6.25d
+			y: -2.00d
+			tasks: [
+				{
+					id: "0BD8BAE9A76D6458"
+					item: {
+						count: 1
+						id: "atm10e:stabilizer_array"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"7762344BB246537F"
+				"43E232149C73E75A"
+			]
+			rewards: [
+				{
+					id: "7995F563055C8BFF"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+		}
+		{
+			id: "414D79A882030227"
+			shape: "circle"
+			size: 1.5d
+			x: 8.00d
+			y: 6.75d
+			tasks: [
+				{
+					id: "12B159BBC6CAC04D"
+					item: {
+						count: 1
+						id: "createpropulsion:ion_thruster"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "1096B7EA4F7F9EFF"
+			shape: "circle"
+			size: 1.5d
+			x: 3.75d
+			y: 9.75d
+			tasks: [
+				{
+					id: "752798A7AC81FE52"
+					item: {
+						count: 1
+						id: "createthrusters:propulsion_upgrade_t4"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "14FCA609509E0D0F"
+			shape: "rsquare"
+			size: 2.5d
+			x: 3.75d
+			y: 5.25d
+			tasks: [
+				{
+					id: "042C2061B15B7437"
+					item: {
+						count: 1
+						id: "atm10e:ion_drive"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"414D79A882030227"
+				"1096B7EA4F7F9EFF"
+			]
+			rewards: [
+				{
+					id: "3FEA168BD14E840C"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+		}
+		{
+			id: "2FB2DCCCA4E185EA"
+			shape: "circle"
+			size: 1.5d
+			x: -3.75d
+			y: 9.75d
+			tasks: [
+				{
+					id: "6270A307ED261DDD"
+					item: {
+						count: 1
+						id: "createthrusters:computation_mechanism"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "3E4828C96583B4BD"
+			shape: "circle"
+			size: 1.5d
+			x: -8.00d
+			y: 6.75d
+			tasks: [
+				{
+					id: "768AD5FA943BF7C5"
+					item: {
+						count: 1
+						id: "createthrusters:advanced_navigation_table"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "125131E0A479CD47"
+			shape: "rsquare"
+			size: 2.5d
+			x: -3.75d
+			y: 5.25d
+			tasks: [
+				{
+					id: "0D1B3450587E79B7"
+					item: {
+						count: 1
+						id: "atm10e:flight_computer"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"2FB2DCCCA4E185EA"
+				"3E4828C96583B4BD"
+			]
+			rewards: [
+				{
+					id: "204E4729990B5363"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+		}
+		{
+			id: "6A025C4F7FBFCAFC"
+			shape: "circle"
+			size: 1.5d
+			x: -10.50d
+			y: -0.50d
+			tasks: [
+				{
+					id: "1457373422389E3D"
+					item: {
+						count: 1
+						id: "simulated:engine_assembly"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "35752C88C22FA521"
+			shape: "circle"
+			size: 1.5d
+			x: -8.75d
+			y: -5.75d
+			tasks: [
+				{
+					id: "1DF10422AB830C99"
+					item: {
+						count: 1
+						id: "createthrusters:industrial_motor"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "450D67A12A3382FE"
+			shape: "rsquare"
+			size: 2.5d
+			x: -6.25d
+			y: -2.00d
+			tasks: [
+				{
+					id: "5791B51C58F45863"
+					item: {
+						count: 1
+						id: "atm10e:power_plant"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"6A025C4F7FBFCAFC"
+				"35752C88C22FA521"
+			]
+			rewards: [
+				{
+					id: "5057B5ADE0AA91BA"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+		}
+	]
+}

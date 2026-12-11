@@ -324,8 +324,6 @@
 				"54B1A876E9F6707A"
 				"23AE395433AED3C0"
 				"62DDE5B1287BEB36"
-				"47E35A6182A87276"
-				"0F6B710CA546F993"
 			]
 			icon_scale: 1.25d
 			id: "05850541675B2493"
@@ -5100,102 +5098,6 @@
 			]
 			x: 2.0d
 			y: 8.0d
-		}
-		{
-			id: "47E35A6182A87276"
-			rewards: [
-				{
-					id: "68FA410F62F021A9"
-					item: {
-						count: 1
-						id: "allthemons:allthemodium_ball"
-					}
-					type: "item"
-				}
-				{
-					id: "67BD4E7CFBD9BB21"
-					item: {
-						count: 1
-						id: "allthemons:vibranium_ball"
-					}
-					type: "item"
-				}
-				{
-					id: "2A539AF1B7075C05"
-					item: {
-						count: 1
-						id: "allthemons:unobtainium_ball"
-					}
-					type: "item"
-				}
-				{
-					id: "2DC9941067B54908"
-					type: "xp_levels"
-					xp_levels: 10
-				}
-			]
-			shape: "octagon"
-			size: 2.5d
-			tasks: [
-				{
-					id: "0BC7C23D22A02ECF"
-					item: {
-						count: 1
-						id: "cobblemon:master_ball"
-					}
-					type: "item"
-				}
-			]
-			x: -7.75d
-			y: -8.75d
-		}
-		{
-			id: "0F6B710CA546F993"
-			shape: "octagon"
-			size: 2.5d
-			x: 7.75d
-			y: -8.25d
-			tasks: [
-				{
-					id: "50D593927097A764"
-					item: {
-						count: 1
-						id: "atm10e:aeronautic_core"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "6DCE3B61F9A3F5EC"
-					item: {
-						count: 1
-						id: "allthemodium:allthemodium_block"
-					}
-					type: "item"
-				}
-				{
-					id: "40B087F6D6F872CF"
-					item: {
-						count: 1
-						id: "allthemodium:vibranium_block"
-					}
-					type: "item"
-				}
-				{
-					id: "3E0FA01093E33FF4"
-					item: {
-						count: 1
-						id: "allthemodium:unobtainium_block"
-					}
-					type: "item"
-				}
-				{
-					id: "43421CFCD619D2EE"
-					type: "xp_levels"
-					xp_levels: 10
-				}
-			]
 		}
 	]
 }

@@ -1,6 +1,6 @@
 {
 	chapter.007B547630FF0478.title: "Theurgy"
-	chapter.009BBEA41077ED01.title: "&6The Pika Star"
+	chapter.009BBEA41077ED01.title: "&aChapter 4&r: &eThe Pika Star"
 	chapter.05E614FDA677D85E.title: "Food and Farming"
 	chapter.07210DDF872160BA.title: "Applied Energistics 2"
 	chapter.0731FA8830F28280.title: "Apotheosis Gear"
@@ -18,6 +18,8 @@
 	chapter.12AD9789D962B179.title: "Apothic Enchanting"
 	chapter.13B172FA69904D9F.title: "Deeper and Darker"
 	chapter.13EF4E2D2181FD52.title: "Excessive Utilities"
+	chapter.15A99F56D8C18E09.chapter_subtitle: ["Every pack's capstone, fused into one"]
+	chapter.15A99F56D8C18E09.title: "&aChapter 6&r: &dThe Extended ATM Star"
 	chapter.15AAF17B6665223D.title: "Refined Storage"
 	chapter.16AFF8DC26A023AE.title: "Evolution"
 	chapter.18A429E7F56AF5A9.title: "Bounty Board"
@@ -46,6 +48,8 @@
 	chapter.2A6EBEEBAB882679.title: "Powah"
 	chapter.2DDA4AB4CD9BAF66.title: "Aeronautics Addons"
 	chapter.2FB24A5A597459FC.title: "RailCraft"
+	chapter.2FED56C301C7BD9D.chapter_subtitle: ["Aeronautics' own ATM Star"]
+	chapter.2FED56C301C7BD9D.title: "&aChapter 5&r: &bThe Aeronautic Core"
 	chapter.306DBE1EBB85D02E.title: "The Electric Age"
 	chapter.31418B71DABE377A.title: "Getting Started"
 	chapter.3240E735E45E643E.title: "EnderIO"
@@ -97,7 +101,7 @@
 	chapter.76DF5FAA7961E5E7.title: "Iron's Spells 'n Spellbooks"
 	chapter.7732CF7AAA63DB3A.title: "The Twilight Forest"
 	chapter.792AD692F1468B1F.chapter_subtitle: ["Plus Star Automation!"]
-	chapter.792AD692F1468B1F.title: "&aChapter 4&r: &dCreative"
+	chapter.792AD692F1468B1F.title: "&aChapter 7&r: &dCreative"
 	chapter.7A28EC3F22B15056.chapter_subtitle: ["Optional Series"]
 	chapter.7A28EC3F22B15056.title: "Radical Red"
 	chapter.7A5C327771634A7D.title: "Building Tips"
@@ -892,11 +896,7 @@
 		"{image:atm:textures/questpics/bumblezone/bumble_mite.png width:200 height:100 align:center}"
 	]
 	quest.0584073A7383E0EA.title: "Mite Fortress"
-	quest.05850541675B2493.quest_desc: [
-		"&6ATM10E&r: this is the &6Extended ATM Star&r. On top of ATM10's parts it also needs a &5Master Ball&r and an &bAeronautic Core&r, so the Star Altar takes 20 items."
-		""
-		"It does. \\n\\nYou have created the &6&lATM Star&r, that means you have beat the modpack!\\n\\nSo what's next?"
-	]
+	quest.05850541675B2493.quest_desc: ["It does. \\n\\nYou have created the &6&lATM Star&r, that means you have beat the modpack!\\n\\nSo what's next?"]
 	quest.05850541675B2493.quest_subtitle: "Does this mean you win?"
 	quest.05850541675B2493.title: "&6&lATM Star"
 	quest.0589911EB4D30FAD.quest_desc: ["&l&cRegions Unexplored&r also adds the ability for you to paint Planks as if they were Wool or Glass! "]
@@ -1965,13 +1965,15 @@
 	quest.0F55D0B4D5094EDB.quest_subtitle: "\"This is Personal\" - AlfredGG"
 	quest.0F55D0B4D5094EDB.title: "Kill The Trader Villager and His Annoying Llamas"
 	quest.0F6B710CA546F993.quest_desc: [
-		"The &6Extended ATM Star&r asks for one part from the skies."
+		"&bATM10 Aeronautics&r ends here. Where ATM10 has its &6ATM Star&r, Aeronautics has the &bAeronautic Core&r."
 		""
-		"Build it in a &6Mechanical Crafter&r grid (5 by 5): &bPearlescent Levitite&r, &bGyroscopic Mechanisms&r, an &bIon Thruster&r, a &bTier 4 Propulsion Upgrade&r, &bSmart Propellers&r, an &bEngine Assembly&r and &dUnobtainium Plates&r. Check the recipe viewer for the layout."
+		"Build its five components, each from one corner of airship engineering: &dlift&r, &estability&r, &bthrust&r, &aguidance&r and &6power&r. Then join them round 4 &dUnobtainium-Vibranium Alloy&r ingots and 4 &bSmart Propellers&r in a 5 by 5 &6Mechanical Crafter&r grid."
 		""
-		"The &bAeronautics&r chapters in the &bCreate&r group teach every one of those parts."
+		"{image:atm10e:textures/questpics/aeronautic_core_recipe.png width:308 height:60 align:center}"
+		""
+		"The Core is one of the five parts of the &dExtended ATM Star&r in &aChapter 6&r."
 	]
-	quest.0F6B710CA546F993.quest_subtitle: "&oEvery airship you ever built, in one part."
+	quest.0F6B710CA546F993.quest_subtitle: "Every airship you ever built, in one part"
 	quest.0F6B710CA546F993.title: "&b&lAeronautic &f&lCore"
 	quest.0F7BB4ECCA5C082C.quest_desc: [
 		"This is where you will put the &eAlchemical Sulfur&r into it. \\n\\nWhatever Item is in the &eAlchemical Sulfur&r will be turned back into that Item from Incubation!"
@@ -2075,6 +2077,8 @@
 	quest.10911940A0FADBAF.title: "&eButton Keypad Module"
 	quest.109310AF19AAC482.quest_desc: ["The &4Flamethrower&r is one of the Ranged Weapons &5&lMekanism&r offers. \\n\\nLike the &cJetpack&r it uses Hydrogen as Fuel and is loaded just the same way as the &cJetpack&r. \\n\\nWe can press (N) to change its modes. \\n\\n&eCombat&r: will set Mobs on &6Fire&r and do Damage, but won't Burn Blocks or Items. \\n&6Heat&r: from what I can tell can only do the same. \\n\\n&4Inferno&r: Burns everything!"]
 	quest.109310AF19AAC482.title: "&4Flamethrower"
+	quest.1096B7EA4F7F9EFF.quest_desc: ["A key part of the &bIon Drive&r. The recipe viewer shows how to make it."]
+	quest.1096B7EA4F7F9EFF.title: "Tier 4 Propulsion Upgrade"
 	quest.109AD73F016D576B.quest_desc: ["Using the vanilla method, go ahead and make yourself a &9Beehive&r to have your own little setup!\\n\\nThese can hold 3 Bees each, but we won't be using it for long...\\n\\nBees will only create Honey and Honeycombs if they have the right flowers. Vanilla bees can use any flower, but most bees in the mod will require a specific block! Make sure to check JEI for more info."]
 	quest.109AD73F016D576B.title: "Your First Beehive"
 	quest.10A2E758D7743DD0.quest_desc: ["The &5&lEternal Starlight&r is home to plenty of unique Items, Mobs, and Blocks. \\n\\nTrees as well! \\n\\nYou can find these Trees all over the Dimension in almost every Biome."]
@@ -2261,6 +2265,13 @@
 	quest.12498F8B5740F66E.title: "&bWizard Gear"
 	quest.124CD4B8876B81F6.quest_subtitle: "Store the power you generate"
 	quest.124CD4B8876B81F6.title: "Storing Energy"
+	quest.125131E0A479CD47.quest_desc: [
+		"In a 5 by 5 &6Mechanical Crafter&r grid: 8 &bComputation Mechanisms&r, 2 &bAdvanced Navigation Tables&r, &bAltitude&r, &bVelocity&r and &bLaser&r sensors and 2 &bControl Desks&r round a &5Vibranium-Allthemodium&r alloy ingot."
+		""
+		"The two parts linked to it are the hardest to make. The recipe viewer shows the full layout."
+	]
+	quest.125131E0A479CD47.quest_subtitle: "The Core's guidance"
+	quest.125131E0A479CD47.title: "&a&lFlight Computer"
 	quest.1256F280F3669DDA.quest_desc: [
 		"&lAbility Type:&r Active"
 		""
@@ -2535,6 +2546,13 @@
 		"This machine is also required for Quantum related recipes in Advanced AE."
 	]
 	quest.14FC9E4A3C80C0AE.title: "Reaction Efficency: The Reaction Chamber"
+	quest.14FCA609509E0D0F.quest_desc: [
+		"In a 5 by 5 &6Mechanical Crafter&r grid: &bIon Thrusters&r, &bRCS Thrusters&r, 4 &bVector Thrusters&r, 2 &bTier 4 Propulsion Upgrades&r and &7Platinum&r sheets round an &dUnobtainium&r plate."
+		""
+		"The two parts linked to it are the hardest to make. The recipe viewer shows the full layout."
+	]
+	quest.14FCA609509E0D0F.quest_subtitle: "The Core's thrust"
+	quest.14FCA609509E0D0F.title: "&b&lIon Drive"
 	quest.15006CF73F8CAB7C.quest_desc: ["Just like the &cCharm of Life I&r, the &eCharm of Life II&r is consumed to prevent your death. When consumed, you'll regen all of your health and be given Regen IV, Resistance, and Fire Resistance for 30 seconds.\\n\\nThese can be crafted with 4 &cCharms of Life I&r."]
 	quest.15006CF73F8CAB7C.title: "&eCharm of Life II"
 	quest.15007DCAF701B361.quest_desc: ["Charges other pressurizable items in your inventory from the chestplate's storage."]
@@ -5788,6 +5806,8 @@
 	quest.2FB231069D2E4E77.quest_desc: ["Each individual cell has a certain capacity dictated by the &ecomponent&f that the cell has been crafted with.\\n\\nThe first of the components is the &b1k ME Storage Component&f, providing &e1024&f 'bytes' of storage for a given cell. More on that later."]
 	quest.2FB231069D2E4E77.quest_subtitle: "The first kilobyte."
 	quest.2FB231069D2E4E77.title: "Creating your first Storage Cell"
+	quest.2FB2DCCCA4E185EA.quest_desc: ["A key part of the &aFlight Computer&r. The recipe viewer shows how to make it."]
+	quest.2FB2DCCCA4E185EA.title: "Computation Mechanism"
 	quest.2FB85057F0F9CE7A.quest_desc: ["&dAurora Shards&r are important Crafting Ingredients. \\n\\n&bInfusing Frozen Petals&r will give us &dAurora Shards&r. \\n\\nWe'll need them to Craft &bShimmer Smithing Templates&r, &5Hearthwood Logs&r, and &9Aurora Lanterns&r. \\n\\nThey're also used in Taming Mobs from the &b&lAu&aro&dral&r."]
 	quest.2FB85057F0F9CE7A.title: "&dAurora Shards"
 	quest.2FC15D3916DBF4E4.quest_subtitle: "More Filtering Options"
@@ -5917,6 +5937,8 @@
 		"Signature Item is &8Black Sludge&r."
 	]
 	quest.3150CD77C1E90229.title: "&7Rocket Admins Archer and Ariana"
+	quest.3151D3A7B4EDCAA3.quest_desc: ["A key part of the &dLevitation Matrix&r. The recipe viewer shows how to make it."]
+	quest.3151D3A7B4EDCAA3.title: "Pearlescent Levitite"
 	quest.3155E4212045BC8E.quest_desc: [
 		"The Obsidian Nest will lure in Draconic Bees when placed in the End."
 		""
@@ -6338,6 +6360,8 @@
 	quest.35629CB10DBDE340.title: "&6Ancient Temples"
 	quest.3567306F2B66BD20.quest_subtitle: "Infusion Crafting"
 	quest.3567306F2B66BD20.title: "Imperium Bee"
+	quest.35752C88C22FA521.quest_desc: ["A key part of the &6Power Plant&r. The recipe viewer shows how to make it."]
+	quest.35752C88C22FA521.title: "Industrial Motor"
 	quest.35767977FB9E0B1B.quest_desc: [
 		"Tier 2 needs 6 Draconium Ingot Blocks, 1 on each side of the Core. Then, obviously the 4 Stabilizers to be made."
 		"{image:atm:textures/questpics/draconic/draconic_core_2off.png width:100 height:100 align:1}"
@@ -7032,6 +7056,13 @@
 	]
 	quest.3B5DEB942752B3BF.quest_subtitle: "Automatic Hephaestus Forge does not work without upgrades"
 	quest.3B5DEB942752B3BF.title: "Upgrades"
+	quest.3B62BBCC06275CD3.quest_desc: [
+		"In a 5 by 5 &6Mechanical Crafter&r grid: 8 &bGyroscopic Mechanisms&r, 4 &bGyroscopes&r, 4 &bStepper Servos&r and 4 &bGimbal Sensors&r round a &5Vibranium&r plate."
+		""
+		"The two parts linked to it are the hardest to make. The recipe viewer shows the full layout."
+	]
+	quest.3B62BBCC06275CD3.quest_subtitle: "The Core's stability"
+	quest.3B62BBCC06275CD3.title: "&e&lGyro Stabilizer Array"
 	quest.3B6F1BD64C0C570F.quest_desc: ["Just like wind generation this will give you lots of power without giving it any resources. The only downside here is it has to be daytime. "]
 	quest.3B6F1BD64C0C570F.title: "Solar Power"
 	quest.3B6F723B03C4BF55.quest_desc: ["Digestion (very crude form of processing) is how we change &3Alchemical Niters&r to different forms. \\n\\nFirst we'll need Purified Gold which can be made from putting Gold, &bAlchemical Salt&r, and &9Water&r into the Digestion Vat and Shift Right Click to close it like the Fermentation Vat. \\n\\nThen we can either combine 4 of one &3Alchemical Niter&r with Purified Gold and &dSal Ammoniac&r to get a higher Tier or do the reverse for a lower Tier."]
@@ -7099,9 +7130,9 @@
 	quest.3BB3AA6C29285837.quest_desc: ["Buffs:\\n\\n - Absorption II (3:00)\\n - Speed II (3:00)"]
 	quest.3BB3AA6C29285837.title: "&2Prudentium Apple"
 	quest.3BC0A50886A3222B.quest_desc: [
-		"&6ATM10E&r puts three packs together: &6All the Mods 10&r, &bATM10 Aeronautics&r and &cAll the Mons&r. Their mods and their quest chapters are all here, in one book."
+		"&dATM10E&r puts three packs together: &6All the Mods 10&r, &bATM10 Aeronautics&r and &cAll the Mons&r. Their mods and their quest chapters are all here, in one book."
 		""
-		"Play it your own way. The goal at the end is the &6Extended ATM Star&r: the quest below explains it."
+		"Play it your own way. The &aMain Questline&r leads to the goal: the &dExtended ATM Star&r below, fused from every pack's capstone."
 		""
 		"&7ATM10E is a private pack, so ask about it in our own Discord. The ATM Discord only supports ATM10."
 	]
@@ -7392,6 +7423,8 @@
 	quest.3E3DF8E967D95DB0.quest_desc: ["When using a 64k storage component or higher, the Matter Condenser becomes able to condense significantly more to produce a &bSingularity&f. A single singularity requires 256000 items to be voided. That's exactly &o4000 stacks&r!\\n\\nSee what happens when you throw this singularity on the ground with a piece of &eEnder Dust&f. You'll have to deal some damage to the surroundings while you're at it, but thankfully AE2 offers its own &bTiny TNT&f to minimise that."]
 	quest.3E3DF8E967D95DB0.quest_subtitle: "Hyper-Condensed Matter"
 	quest.3E3DF8E967D95DB0.title: "Hyper-Condensed Matter"
+	quest.3E4828C96583B4BD.quest_desc: ["A key part of the &aFlight Computer&r. The recipe viewer shows how to make it."]
+	quest.3E4828C96583B4BD.title: "Advanced Navigation Table"
 	quest.3E4B27759C973006.quest_desc: ["&l&6Framed Blocks&r is the single most important Building Mod. In fact if you give me a Modpack and &l&6Framed Blocks&r is not in it, I won't play. It is that important! \\n\\n&l&6Framed Blocks&r gives us mock Blocks that can be filled in with any Block that isn't a Block Entity (Block Entities are Blocks like Crafting Table, Furnace, or Enrichment Chamber). \\n\\nThese Frames can be just about any shape or anything! From vertical Slabs, to slopes, even quarter blocks! \\n\\nYou want &5Netherite&r Stairs? Then use Framed Blocks! You want a Haybale Crafting Table? You can get it! You want perfect angles in your build? Then start making &l&6Framed Blocks&r!"]
 	quest.3E4B27759C973006.title: "&l&6Framed Blocks&r"
 	quest.3E555B364FD88B43.quest_subtitle: "Range: &c45&r Blocks"
@@ -7775,6 +7808,8 @@
 	quest.4147D247E4D754D0.title: "&7Gleech"
 	quest.414A35A72AFB5FF5.quest_desc: ["This one is probably one of the most annoying to craft, it needs &bPrismarine&r, &2Turtle Scute&r, &9Lapis&r, and a &3Heart of the Sea&r. \\n\\nHope you like &2&lMA&r! \\n\\nIt combines with Helmets... most likely to give Respiration or Aqua Affinity, but I can't get it to work..."]
 	quest.414A35A72AFB5FF5.title: "&9Sea Prism"
+	quest.414D79A882030227.quest_desc: ["A key part of the &bIon Drive&r. The recipe viewer shows how to make it."]
+	quest.414D79A882030227.title: "Ion Thruster"
 	quest.4160EC0860E9CA4C.quest_desc: ["&4&oUnbound&r was created in response to Generation II Games having the same storyline as Gen I. \\\\n\\\\nSame mechanics as Firered, just new &cPokemon&r and most importantly a new story! \\\\n\\\\nLike always, hand your &4Trainer Card&r to a &4Trainer Associate&r and you'll get it back set to &4&oUnbound&r."]
 	quest.4160EC0860E9CA4C.quest_subtitle: "Optional Series"
 	quest.4160EC0860E9CA4C.title: "&4&oUnbound"
@@ -8035,6 +8070,8 @@
 	quest.43DB0CFC5F5B0967.quest_desc: ["The &aDosimeter&r will show how many SVP Units of &aRadiation&r are currently in you. \\nYes, in you. \\n\\nRemember you can enable and disable it to clear up room in your HUD!"]
 	quest.43DB0CFC5F5B0967.quest_subtitle: "Bodyarmor"
 	quest.43DB0CFC5F5B0967.title: "&aDosimeter &7Unit"
+	quest.43E232149C73E75A.quest_desc: ["A key part of the &eGyro Stabilizer Array&r. The recipe viewer shows how to make it."]
+	quest.43E232149C73E75A.title: "Stepper Servo"
 	quest.43E8912CB307E421.quest_desc: ["Great! We can store things virtually, but how do we see what's in the network?\\n\\nTo access the system, you'll need to create a &3Grid&r. This is the most basic form of 'Display' for the items in your network.\\n\\nThe &3Grid&r can store Items, Fluids, Energy, Source, Souls, and Chemicals."]
 	quest.43E8912CB307E421.quest_subtitle: "Don't go off the Grid"
 	quest.43E8912CB307E421.title: "&3The Grid"
@@ -8113,6 +8150,13 @@
 	quest.44B1C048770E2333.quest_desc: ["&4Demon Ingots&r can be obtained by tossing &6Gold Ingots&r into lava in &cThe Nether&r, and used to craft &4Demonically Gargantuan Drums&r."]
 	quest.44B22160850ACAB2.quest_desc: ["Nether Star Seeds require a Nether Star Crux placed below in order for them to grow."]
 	quest.44B22160850ACAB2.quest_subtitle: "Tier: &56"
+	quest.44B25F014E88F1C6.quest_desc: [
+		"The second part is a fresh &dPatrick Star&r. The ATM Star eats one, so you need another."
+		""
+		"Craft it from concrete in the shape of a star, or on the &6Runic Star Altar&r. &aChapter 3&r's &dPatrick Star&r quest shows the recipe."
+	]
+	quest.44B25F014E88F1C6.quest_subtitle: "ATM10's other star"
+	quest.44B25F014E88F1C6.title: "&d&lPatrick &a&lStar"
 	quest.44BD0B40EB5451AF.quest_desc: ["Supply Camps/Ships are Items added by &lMinecolonies&r. They are made to instantly make you a Base to live and start a Colony! \\n\\nYou can Right Click them to open a Menu, there you'll have to choose the type of Camp/Ship you want! \\n\\nThen, you'll need to find a place to place it. The land must be flat, Red outlined Blocks tell you what needs to go! \\n\\nOnce it is set, your new Camp/Ship will be built entirely for free! \\n\\nIt'll have Townhalls, Beds, Supplies, and plenty more!"]
 	quest.44BD0B40EB5451AF.title: "Cheating"
 	quest.44D5EDB8711EC7A0.quest_desc: ["&2&lVanilla&r couldn't have all the fun with Maces! So of course there is an &6Allthemodium&r upgrade to them! \\n\\nUpgrade a Mace with an &6Allthemodium Block&r to get the &6Allthemodium Mace&r. \\n\\nIt does more base damage, more falling damage, and same Enchantments!"]
@@ -8158,6 +8202,13 @@
 	quest.45084D3A3E5DB63B.title: "&8Troll Leather &fand &8Tusks"
 	quest.450AAB65EEDF267D.quest_desc: ["These Machines all work with &6Rope&r. \\n\\nWe went through how &6Rope&r works in the &b&lAeronautics&r chapter itself."]
 	quest.450AAB65EEDF267D.title: "More &6Rope&r!"
+	quest.450D67A12A3382FE.quest_desc: [
+		"In a 5 by 5 &6Mechanical Crafter&r grid: &bEngine Assemblies&r, &bStirling Engines&r, &bIndustrial Motors&r, &bAlternators&r, &bAdjustable Burners&r and &bFuel Oxidizers&r round an &dUnobtainium-Allthemodium&r alloy ingot."
+		""
+		"The two parts linked to it are the hardest to make. The recipe viewer shows the full layout."
+	]
+	quest.450D67A12A3382FE.quest_subtitle: "The Core's power"
+	quest.450D67A12A3382FE.title: "&6&lPower Plant"
 	quest.450EDE68EC992A5A.quest_desc: ["Interfaces &cread&r whatever they're looking at. You can think of this like an &bAE2&r Storage Bus.\\n\\nYou don't know what that is? Well here's an example: A chest with 100 Cobblestone in it has an interface on it, this means your ID network has 100 Cobblestone in it's system, pretty simple, right?"]
 	quest.450EDE68EC992A5A.quest_subtitle: "Interfaces Have GUIs!"
 	quest.4510FD92BACF00FF.quest_subtitle: "Plum + Sweet Chestnut"
@@ -8291,6 +8342,13 @@
 		"{image:pneumaticcraft:textures/patchouli/small_tanks.png width:250 height:250 align:center fit:true}"
 	]
 	quest.461C8F1E88AA58D9.quest_subtitle: "32,000mb"
+	quest.4625B61042360965.quest_desc: [
+		"In a 5 by 5 &6Mechanical Crafter&r grid: 8 &dPearlescent Levitite&r and 4 &bGyroscopic Propeller Bearings&r round &eAllthemodium&r plates and a block."
+		""
+		"The two parts linked to it are the hardest to make. The recipe viewer shows the full layout."
+	]
+	quest.4625B61042360965.quest_subtitle: "The Core's lift"
+	quest.4625B61042360965.title: "&d&lLevitation Matrix"
 	quest.462C1F75A2FB9F02.quest_subtitle: "Where's Willy?"
 	quest.462D173D576A8D91.quest_desc: ["&eAncient Metal&r is a Drop from pretty much everything within the &eCursed Pyramid&r! \\n\\nLike other Ingots it can be Crafted from Nuggets or Blocks and vice versa. \\n\\nYou can use it to make &eBone Reptile Armor&r or the &eAncient Spear&r."]
 	quest.462D173D576A8D91.title: "&eAncient Metal"
@@ -8477,8 +8535,13 @@
 	quest.47DF2314B10146E9.title: "&6Thermal Springstone Pickaxe"
 	quest.47E32A084CAA1512.quest_desc: ["Can be Traded with a Gunsmith or Crafted. \\n\\nGuns aren't much fun without Bullets, so let's Craft some! In order to Craft them though we'll need this &9Blueprint&r."]
 	quest.47E32A084CAA1512.title: "&9Common Projectiles Blueprint"
-	quest.47E35A6182A87276.quest_desc: ["This Chapter is a little cramped already, why not check out the Quest Chapter Titled \"&lMaster Ball&r\" to learn how to Craft one!"]
-	quest.47E35A6182A87276.title: "&5&lMaster &cBall"
+	quest.47E35A6182A87276.quest_desc: [
+		"The fifth part is a &5Master Ball&r, the rarest Poké Ball there is."
+		""
+		"The &5Master Ball&r chapter in the &cCobblemon&r group shows how to craft one."
+	]
+	quest.47E35A6182A87276.quest_subtitle: "The ball that never misses"
+	quest.47E35A6182A87276.title: "&5&lMaster &c&lBall"
 	quest.47E4BA6643A4BA85.quest_desc: ["Taming an &3Amphithere&r is similar to how Humans Tamed Wolves into Dogs. It involves a lot of biting... \\n\\nFirst, you'll need to hit a &3Flying Amphithere&r with a Projectile to knock it out of the &bSky&r. \\n\\nThen, you can Right Click it to hop on its Back. Like you would with a Horse! But this Horse will swing its head back to Bite you. \\n\\nIn order to Tame it, you'll need to Survive each Bite and stay on it. In time it will give up and love you. \\n\\nOnce they love you, you can Ride them! The Controls are a bit wonky but once you play with them a bit (and read this Querst) hopefully you'll understand them better! \\n\\nWhen Riding, you can Press and Hold Space to make the &3Amphithere&r Fly upwards. This will make it Fly directly up from where it is at. When you let go, it will start Dropping back to the Ground. \\n\\nWhen Flying you can use WASD to move in each direction, but you can also use your Mouse Cursor to direct it to Glide upwards or downwards when not using the Space Bar. \\n\\nLike &eDeath Worms&r, when Riding you can use (G) to Attack with the &3Amphithere&r."]
 	quest.47E4BA6643A4BA85.title: "Taming the &3Amphithere"
 	quest.47E79DFD123BF617.quest_desc: ["The &eScube Set&r is both a Helmet and Chestplate that will give you &9Water Breathing&r when worn! \\n\\nIn order to get &9Breathing&r though, we'll need to give our &eScube Tank&r some &bOxygen&r. Just place it within a &5Machine&r that has some, like an &9&lElectrolytic Separator&r and it will slowly fill up! \\n\\nThen, put on both the &eScube Mask &fand &eScube Tank&r and press (G) to turn it on. Once the &eScube Gear&r is on, it will use up the &bOxygen&r allowing you to &9Breath Underwater&r!"]
@@ -10382,6 +10445,8 @@
 	quest.5970C3B882D07A26.title: "&eThrottle Module"
 	quest.5979DE0E2BA3DAE5.quest_desc: ["&7Train Tracks&r are... well what you'll use to move &5Trains&r! \\n\\nYou'll need to &6Deploy&r 2 &7Iron Nuggets&r onto a &8Stone Slab&r, then &6Press&r it with a &6Metal Press&r to get 1. \\n\\nThese will be the first Block you place in order to get &5Trains&r as it will be needed to place &5Train Stations&r. \\n\\nThey have some limitations though, they can't go at steep angles to turn, or elevate. You'll need 4 Blocks of space to get up a Block with &7Train Tracks&r. To turn it is even worse! Let's just say, if you want a perfect circle with &7Train Tracks&r, it'll need a diameter of 18 Blocks."]
 	quest.5979DE0E2BA3DAE5.title: "&7Train Tracks"
+	quest.59828A75C454B333.quest_desc: ["A key part of the &dLevitation Matrix&r. The recipe viewer shows how to make it."]
+	quest.59828A75C454B333.title: "Gyroscopic Propeller Bearing"
 	quest.598DE7CEDA864B50.quest_desc: ["Why just have 1 Tank, when we can use 3! \\n\\nYou can now hold 3 different &bFluids&r in your &b&lChemical Thrower&r. Hold Shift and Scroll to switch between them. \\n\\nThis can't be used with the Large Tank though..."]
 	quest.59AF80E8EE17C769.quest_desc: [
 		"The &5Echoing Forest&r is a little plain but it also houses the &5Echoing Trees&r! \\n\\nThe &5Echoing Trees&r act like normal Trees, you can Mine their &aLogs&r for Crafting and their &5Leaves&r will drop Saplings. You can also find Sculk Gleam within the Leaves. \\n\\nAround it you will find &5Echoing Soil&r all over the surface. These unfortunately can not be made into Farmland or Dirt, they're just Blocks."
@@ -10502,6 +10567,13 @@
 	quest.5AA17C1657E8E5DE.title: "Wear It In"
 	quest.5AA3E5DFECB4AC4D.quest_desc: ["Naturally, AE2 provides its own way to dramatically speed up crystal growth.\\n\\nPlace these around your Budding Crystals, give them some power, and watch your crystals grow!"]
 	quest.5AA8D2A1F3618615.quest_subtitle: "Moving electricity"
+	quest.5AAE8EEDC9EECD29.quest_desc: [
+		"The third part is the &eShiny Pika Star&r: ten regional Pika Stars and a ritual with Kurt."
+		""
+		"&aChapter 4&r walks through it."
+	]
+	quest.5AAE8EEDC9EECD29.quest_subtitle: "All the Mons' capstone"
+	quest.5AAE8EEDC9EECD29.title: "&e&lShiny Pika Star"
 	quest.5AAF6CA41209B365.title: "&3Vibranium Tools"
 	quest.5AC1BE754210429E.quest_desc: ["If you want to create a team for you and your friends, use the command &a/ftbteams party create (name of team)&r to create the team!"]
 	quest.5AC445CBF7B3744D.quest_desc: ["Physics Goggles do all the same as Avaitor's Goggles, plus more! \\n\\nWhen viewing a &bContraption&r, 3 Screens will show up. The Contraption Diagram, Force chart, and Propulsion chart. \\n\\nWe can press K to Edit the screens like moving them out of the middle of your screen, or changing their size so you can see some part of what you're looking at, or just disabling their visibility. \\n\\nYou can also press J to interact with the Contraption Diagram like zooming in or checking the Forces there. \\n\\n(These can also go in Curios unlike Avaitor's Goggles!)"]
@@ -11557,19 +11629,6 @@
 	quest.643FB1A3ED0EA9EC.quest_subtitle: "Where Fluid comes and goes"
 	quest.643FB1A3ED0EA9EC.title: "Valves"
 	quest.645380EA38544D3B.title: "&bGlacite Shovel"
-	quest.645B9646A9323949.quest_desc: [
-		"ATM10E ends with the &6Extended ATM Star&r. You make it on the &6Star Altar&r with ATM10's recipe, plus one part from each of the other two packs:"
-		""
-		"&5Master Ball&r: the &cAll the Mons&r part. The &5Master Ball&r chapter in the &cCobblemon&r group shows how to craft one."
-		""
-		"&bAeronautic Core&r: the &bAeronautics&r part, an ATM10E item built from late-game airship parts in a &6Mechanical Crafter&r."
-		""
-		"Follow &aChapter 3: The ATM Star&r. Both new parts have their own quests beside the Star."
-		""
-		"All the Mons' &ePika Star&r stays as a separate capstone of its own."
-	]
-	quest.645B9646A9323949.quest_subtitle: "The goal at the end of ATM10E"
-	quest.645B9646A9323949.title: "&6The Extended ATM Star"
 	quest.6474FE12450A4A7D.quest_desc: [
 		"The &5Throne Pillar&r looks similar to a &6&lHive Pillar&r but this one is well decorated with &5Crystals&r, Webs, and &6Honeycombs&r in eloquent designs. \\n\\nIn the middle of the &5Pillar&r is the Throne Room where you will meet..."
 		"{image:atm:textures/questpics/bumblezone/bumble_throne.png width:200 height:100 align:center}"
@@ -12161,6 +12220,8 @@
 	quest.69F63F3B48E4344E.quest_subtitle: "Tier: &63"
 	quest.69F7A0DE8D70AC44.quest_desc: ["The &#DBA15ASteam Drill&r, despite being from &#A0DE45Modern Industrialization&r, will be your best friend for early game mining, only requiring a &#6E6D6DForge Hammer&r to be able to be crafted. It is able to do a &53 by 3&r mining area as well as have a &#EEF768toggle-able silk touch&r.\\n\\nYou can toggle &53 by 3&r mining by pressing the keybind \"Toggle 3x3 Mining\" which is default set to &7'Y'&r.\\n\\n&#EEF768Silk Touch&r can be toggled by &7Sneak Right-Clicking&r the Steam Drill\\n\\nTo fill the &#DBA15ASteam Drill&r, you can hold the drill over a &6fuel&r in your inventory and &7Right-Click&r. &9Water&r can be either &7Right-Clicked&r in world or you can carry a water bucket around."]
 	quest.69F7A0DE8D70AC44.quest_subtitle: "Early Mining"
+	quest.6A025C4F7FBFCAFC.quest_desc: ["A key part of the &6Power Plant&r. The recipe viewer shows how to make it."]
+	quest.6A025C4F7FBFCAFC.title: "Engine Assembly"
 	quest.6A07D09831428CB9.quest_desc: [
 		"&4&lThe Nether&r can be pretty scary, if you'd rather voyage the &bSea&r, use &bSeashelves&r! \\n\\n&bSeashelves&r are your introduction to &5Arcana&r, they give &53% Arcana&r and &a3 Eterna&r. \\n\\nBetter than normal &7Shelves&r right? \\n\\nYou're going to need 16 for &d&lInfusing&r... well 15 for &d&lInfusing&r, 1 to be &d&lInfused&r! \\n\\nLike the &4Hellshelves&r, I'll give you extra, just collect 11 now!"
 		"{image:atm:textures/questpics/apothic/enchant_seashelf.png width:100 height:100 align:center}"
@@ -12583,6 +12644,22 @@
 	quest.6E2C4FCFC03BA63E.title: "&5Unobtainium&f-&6Allthemodium&r Alloy Ingot"
 	quest.6E3482C45E4AF3DA.quest_desc: ["Sound Mufflers mute any sound within an 8 block radius around it. This also prevents vibrations getting to Wardens and Sculk Sensors."]
 	quest.6E3482C45E4AF3DA.quest_subtitle: "Just follow my moves, and sneak around"
+	quest.6E34EF88174B5A18.quest_desc: [
+		"Each pack in &dATM10E&r ends in a capstone. This is where they become one."
+		""
+		"Fuse these five on the &6Runic Star Altar&r:"
+		"&6ATM Star&r: the end of All the Mods 10, built in &aChapter 3&r."
+		"&dPatrick Star&r: ATM10's other star, also from &aChapter 3&r."
+		"&eShiny Pika Star&r: the end of All the Mons, from &aChapter 4&r."
+		"&bAeronautic Core&r: the end of Aeronautics, from &aChapter 5&r."
+		"&5Master Ball&r: the &5Master Ball&r chapter in the &cCobblemon&r group shows how."
+		""
+		"{image:atm10e:textures/questpics/extended_star_recipe.png width:259 height:60 align:center}"
+		""
+		"Hold it, and you have finished &dAll The Mods 10 Extended&r."
+	]
+	quest.6E34EF88174B5A18.quest_subtitle: "The end of All The Mods 10 Extended"
+	quest.6E34EF88174B5A18.title: "&d&lExtended &6&lATM Star"
 	quest.6E38CF6E7360E9CA.quest_desc: ["The &9&lWarden&r will drop quite a few Items but the &9Heart of the Deep&r is most important. \\n\\nWe can use the &9Heart of the Deep&r on a frame of &8Reinforced Deepslate&r to get our Portal to the &3&lOtherside&r. There can't be any Blocks blocking the Portal Frame or else it won't work. \\n\\nHe also drops &9Warden Carapace&r and &9Echo Shards&r, both will be useful for Crafting other Items!"]
 	quest.6E38CF6E7360E9CA.title: "&9Heart of the Deep"
 	quest.6E3AD764A67829CB.quest_desc: ["Like its inferior brother, the &bInfusion Crystal&r, the &cMaster Infusion Crystal&r does everything the former can as well. \\n\\nThis one just has Infinite Uses and can upgrade 4 Blocks of Essence to the next one in Block form! \\n\\nIt does require &cSupremium&r to make it, but trust me it's worth it!"]
@@ -13621,6 +13698,8 @@
 		"{image:atm:textures/questpics/pokemon/find_oak.png width:200 height:100 align:center}"
 	]
 	quest.775D4E9974C70D5C.title: "Prehistoric Oak Tree"
+	quest.7762344BB246537F.quest_desc: ["A key part of the &eGyro Stabilizer Array&r. The recipe viewer shows how to make it."]
+	quest.7762344BB246537F.title: "Gyroscopic Mechanism"
 	quest.7766E66A14643F4D.quest_desc: ["&6Awakening&r is a relatively new addition to &2&lMystical Agriculture&r. Through the &6Awakening Ritual&r you can make &6Awakened Essence&r. \\n\\nThen you can combine those with Ingots to get this Block!"]
 	quest.7766E66A14643F4D.title: "&6Awakened Supremium Ingot Block"
 	quest.7770F0D62457096D.quest_desc: ["Although these quests won't go over Drones, they are amazing! Look into using them if you want to."]
@@ -13844,6 +13923,13 @@
 	quest.7941938014E97A30.title: "Bumble Bee"
 	quest.794535DA9CBD2CCB.quest_desc: ["&cConnectors&r are &c&lCreate Crafts and Additions&r way of moving &cEnergy&r. Similar to &5&lDraconic Evolution&r or &7&lImmersive Engineering&r. \\n\\nAll &cConnectors&r are placed onto Blocks and attach &cWire&r between them. \\n\\n&cSmall Connectors&r can connect to 4 &cConnectors&r while &cLarge Connectors&r can connect to 6 of them, but can't use &6Copper Wire&r. \\n\\nYou'll need a Wrench to change whether the &cConnector&r Pushes, Pulls, or doesn't do either. \\n\\nThe &cSmall Connector&r with a Light will light up when it receives &cEnergy&r."]
 	quest.794535DA9CBD2CCB.title: "&cConnectors"
+	quest.79454C47FC10B686.quest_desc: [
+		"The first part is the &6ATM Star&r itself, made on the &6Runic Star Altar&r."
+		""
+		"&aChapter 3&r walks through every part of it."
+	]
+	quest.79454C47FC10B686.quest_subtitle: "All the Mods 10's capstone"
+	quest.79454C47FC10B686.title: "&6&lATM Star"
 	quest.794D6F9B8DB31E7D.quest_desc: ["&bIce Staff&r confused me for quite a bit but thankfully I now know! \\n\\nYou'll need a &bPermafrost Shard&r and a &bFrosted Helve&r. The &bPermafrost Shard&r is Loot within the Ice Breaker Structure. These are Shipwrecks in Icy Biomes. \\n\\nThe &bFrosted Helve&r is a Crafted Item. It uses &5Arcane Ingots &fand&b Frozen Bones&r. The latter is Drops from &bStrays&r. \\n\\nThe &bIce Staff&r does 5 &4Damage&r and gives 25% Mana Regeneration. It gives 5% &3Spell Power&r to all &3Spell&r, and 15% for just &bIce Spells&r."]
 	quest.794D6F9B8DB31E7D.title: "&bIce Staff"
 	quest.795143471F31A64A.quest_subtitle: "Required for Laser recipes"
@@ -14421,6 +14507,13 @@
 	quest.7E7637DAD2C242CB.quest_subtitle: "European Larch + Spruce"
 	quest.7E79F52147B606F9.quest_desc: ["To start collecting blood, we need to craft the &cBlood Extractor&r.\\n\\nAs long as you have this in your inventory, killing mobs will collect blood into the extractor. &cBlood&r is an important resource in EvilCraft.\\n\\nNeed to increase the storage of the Extractor? Simply make another, and then combine them in a crafting grid! You can also use Dark Tanks to increase the Extractor's storage.\\n\\nThese can also be used to extract blood from &cBlood Stains&r you find (or create) on the ground.\\n\\nLastly, with enough blood stored, you can sneak-right click on the ground to place a bucket of blood down."]
 	quest.7E79F52147B606F9.title: "&aCollecting&r &cBlood"
+	quest.7E8C90D08FCAC102.quest_desc: [
+		"The fourth part is the &bAeronautic Core&r: five airship components in one."
+		""
+		"&aChapter 5&r walks through it."
+	]
+	quest.7E8C90D08FCAC102.quest_subtitle: "Aeronautics' capstone"
+	quest.7E8C90D08FCAC102.title: "&b&lAeronautic &f&lCore"
 	quest.7E8CBDC0377013E0.quest_desc: [
 		"Another Structure in the Badlands, the Sunscorched Den. \\n\\nPolitely within the Den sits &7Suspicious Gravel&r."
 		"{image:atm:textures/questpics/pokemon/find_sunscorched_den.png width:200 height:100 align:center}"

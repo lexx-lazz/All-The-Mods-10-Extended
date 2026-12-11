@@ -175,7 +175,7 @@ RENAMED = {
 }
 
 STAR_QUEST = "05850541675B2493"
-MASTER_BALL_QUEST = "47E35A6182A87276"   # All the Mons' chapter 3 quest, moved into the star ring
+MASTER_BALL_QUEST = "47E35A6182A87276"   # All the Mons' chapter 3 quest, moved into Chapter 6
 WELCOME_QUEST = "5CF320E9C4C1B1E1"       # ATM10 chapter 1 root
 COBBLEMON_ROOT = "270BEFADE842144B"      # All the Mons "Getting Started" root
 GROUP_CREATE = "345801DAE9BD6E39"        # Aeronautics' "Create" group
@@ -187,8 +187,9 @@ GROUP_ORDER = ["2084F3F6FB861C5B", "52E24F4D0DDFF37E", "21FB9D458E942C6D", GROUP
 PLACE = {
     "create.snbt": (GROUP_CREATE, 0), "create_addons.snbt": (GROUP_CREATE, 1),
     "aeronautics.snbt": (GROUP_CREATE, 2), "aeronautics_addons.snbt": (GROUP_CREATE, 3),
-    "the_pika_star_009BBEA41077ED01.snbt": ("2084F3F6FB861C5B", 4),
-}
+    "the_pika_star_009BBEA41077ED01.snbt": ("2084F3F6FB861C5B", 3),    # Chapter 4
+    "achapter_2r_6the_atm_star.snbt": ("2084F3F6FB861C5B", 6),         # Creative, Chapter 7
+}                                                                      # (Chapters 5, 6 are orders 4, 5)
 
 
 # ----------------------------------------------------------------- helpers --
@@ -283,59 +284,296 @@ def place_free(chapter, quest, near=None):
 
 
 # ------------------------------------------------------------------ build --
+MAIN_GROUP = "2084F3F6FB861C5B"          # "Main Questline"
 WELCOME_CHAPTER = "5B00676D79306EA2"     # ATM10's "Welcome" page, first in the book
 WELCOME_HOME = "3BC0A50886A3222B"        # its "Welcome to All The Mods 10!" quest
 WELCOME_LOGO = "4DCA427C4A2193B3"        # its logo image
+WELCOME_DISCORD = "35330639CC2CF5EF"     # its arrow image linking to the ATM Discord
+WELCOME_LICENSE = "49EDAA2F57D3BF1D"     # its invisible licence quest
 LOGO = ("atm10e:textures/logo.png", 5.0, 5.6)   # made by tools/make_logo.py, 490x547
+LOGO_ROTATION = "4.0d"                   # ATM10's page turns its logo 8 degrees; 4 keeps "EXTENDED" level
+STAR_ALTAR_QUEST = "70CCE558E03227AB"    # Chapter 3's "Runic Star Altar" build quest
+PIKA_CHAPTER = "009BBEA41077ED01"
+PIKA_STAR_QUEST = "7A0693A3016549F6"     # All the Mons' "Shiny Pika Star" capstone
+PATRICK_STAR_QUEST = "17542D7633FBF098"  # Chapter 3's "Patrick Star" quest
+CREATIVE_CHAPTER = "792AD692F1468B1F"    # ATM10's "Chapter 4: Creative", now Chapter 7
+PICS = "atm10e:textures/questpics/"      # made by tools/make_quest_art.py
 
 
-def extend_welcome(chapters, lang, used, log):
-    """The welcome page names ATM10E, shows its logo and explains the Extended ATM Star.
+def _img(iid, image, x, y, w, h, rotation="0.0d"):
+    return {"height": snbt.Num(h), "id": iid, "image": image, "rotation": snbt.Num(rotation),
+            "width": snbt.Num(w), "x": snbt.Num(x), "y": snbt.Num(y)}
 
-    `chapters` maps chapter id -> {"data": ..., "dirty": ...}, as build() keeps them."""
+
+def _item_task(name, item, used):
+    return {"id": new_id(name, used), "item": {"count": snbt.Num("1"), "id": item}, "type": "item"}
+
+
+# The Aeronautic Core's components: (id, name, what it gives, colour, two key ingredients with names, how-to)
+CORE_PARTS = [
+    ("levitation_matrix", "Levitation Matrix", "lift", "&d", [
+        ("aeronautics:pearlescent_levitite", "Pearlescent Levitite"),
+        ("aeronautics:gyroscopic_propeller_bearing", "Gyroscopic Propeller Bearing")],
+     "8 &dPearlescent Levitite&r and 4 &bGyroscopic Propeller Bearings&r round &eAllthemodium&r plates and a block."),
+    ("stabilizer_array", "Gyro Stabilizer Array", "stability", "&e", [
+        ("simulated:gyroscopic_mechanism", "Gyroscopic Mechanism"),
+        ("aeroworks:stepper_servo", "Stepper Servo")],
+     "8 &bGyroscopic Mechanisms&r, 4 &bGyroscopes&r, 4 &bStepper Servos&r and 4 &bGimbal Sensors&r round a &5Vibranium&r plate."),
+    ("ion_drive", "Ion Drive", "thrust", "&b", [
+        ("createpropulsion:ion_thruster", "Ion Thruster"),
+        ("createthrusters:propulsion_upgrade_t4", "Tier 4 Propulsion Upgrade")],
+     "&bIon Thrusters&r, &bRCS Thrusters&r, 4 &bVector Thrusters&r, 2 &bTier 4 Propulsion Upgrades&r and &7Platinum&r sheets round an &dUnobtainium&r plate."),
+    ("flight_computer", "Flight Computer", "guidance", "&a", [
+        ("createthrusters:computation_mechanism", "Computation Mechanism"),
+        ("createthrusters:advanced_navigation_table", "Advanced Navigation Table")],
+     "8 &bComputation Mechanisms&r, 2 &bAdvanced Navigation Tables&r, &bAltitude&r, &bVelocity&r and &bLaser&r sensors and 2 &bControl Desks&r round a &5Vibranium-Allthemodium&r alloy ingot."),
+    ("power_plant", "Power Plant", "power", "&6", [
+        ("simulated:engine_assembly", "Engine Assembly"),
+        ("createthrusters:industrial_motor", "Industrial Motor")],
+     "&bEngine Assemblies&r, &bStirling Engines&r, &bIndustrial Motors&r, &bAlternators&r, &bAdjustable Burners&r and &bFuel Oxidizers&r round an &dUnobtainium-Allthemodium&r alloy ingot."),
+]
+# a pentagon, the first point on top; quests and their two ingredients further out on the same line
+PENTAGON = [(0.0, -6.5), (6.25, -2.0), (3.75, 5.25), (-3.75, 5.25), (-6.25, -2.0)]
+
+
+def _q(qid, x, y, size, shape, tasks, deps=None):
+    q = {"id": qid, "shape": shape, "size": snbt.Num(size), "x": snbt.Num("%.2fd" % x), "y": snbt.Num("%.2fd" % y), "tasks": tasks}
+    if deps:
+        q["dependencies"] = deps
+    return q
+
+
+def aeronautic_core_chapter(lang, used, log):
+    """Chapter 5: the Aeronautic Core, Aeronautics' own ATM Star. The Core in the centre, its five
+    components on a pentagon, each fed by two of its key airship parts further out, and the
+    recipe card below. Returns the chapter entry for build()'s `chapters`."""
+    import math
+    cid = new_id("chapter/aeronautic_core", used)
+    core = _q(new_id("quest/aeronautic_core", used), 0, 0, "4.5d", "hexagon",
+              [_item_task("task/aeronautic_core", "atm10e:aeronautic_core", used)])
+    core["rewards"] = [
+        {"id": new_id("reward/core_atm", used), "item": {"count": snbt.Num("1"), "id": "allthemodium:allthemodium_block"}, "type": "item"},
+        {"id": new_id("reward/core_vib", used), "item": {"count": snbt.Num("1"), "id": "allthemodium:vibranium_block"}, "type": "item"},
+        {"id": new_id("reward/core_unob", used), "item": {"count": snbt.Num("1"), "id": "allthemodium:unobtainium_block"}, "type": "item"},
+        {"id": new_id("reward/core_xp", used), "type": "xp_levels", "xp_levels": snbt.Num("10")},
+    ]
+    quests, deps = [core], []
+    for (pid, name, what, col, ings, how), (px, py) in zip(CORE_PARTS, PENTAGON):
+        ang = math.atan2(py, px)
+        ing_ids = []
+        for k, (iid, iname) in enumerate(ings):
+            a = ang + math.radians(-15 if k == 0 else 15)
+            iq = _q(new_id("quest/core_ing_%s_%d" % (pid, k), used), round(10.5 * math.cos(a) * 4) / 4,
+                    round(10.5 * math.sin(a) * 4) / 4, "1.5d", "circle",
+                    [_item_task("task/core_ing_%s_%d" % (pid, k), iid, used)])
+            quests.append(iq)
+            ing_ids.append(iq["id"])
+            lang["quest.%s.title" % iq["id"]] = iname
+            lang["quest.%s.quest_desc" % iq["id"]] = [
+                "A key part of the %s%s&r. The recipe viewer shows how to make it." % (col, name)]
+        pq = _q(new_id("quest/core_part_" + pid, used), px, py, "2.5d", "rsquare",
+                [_item_task("task/core_part_" + pid, "atm10e:" + pid, used)], ing_ids)
+        pq["rewards"] = [{"id": new_id("reward/core_part_%s_xp" % pid, used), "type": "xp_levels", "xp_levels": snbt.Num("5")}]
+        quests.append(pq)
+        deps.append(pq["id"])
+        lang["quest.%s.title" % pq["id"]] = "%s&l%s" % (col, name)
+        lang["quest.%s.quest_subtitle" % pq["id"]] = "The Core's %s" % what
+        lang["quest.%s.quest_desc" % pq["id"]] = [
+            "In a 5 by 5 &6Mechanical Crafter&r grid: " + how,
+            "",
+            "The two parts linked to it are the hardest to make. The recipe viewer shows the full layout.",
+        ]
+    core["dependencies"] = deps
+    data = {
+        "default_hide_dependency_lines": False, "default_quest_shape": "", "filename": "chapter_5_aeronautic_core",
+        "group": MAIN_GROUP, "icon": {"id": "atm10e:aeronautic_core"}, "id": cid,
+        "images": [
+            _img(new_id("image/ch5c_chapter", used), PICS + "chapter_5.png", "0.0d", "-15.75d", "12.4d", "2.0d"),
+            _img(new_id("image/ch5c_title", used), PICS + "aeronautic_core_title.png", "0.0d", "-13.25d", "20.8d", "2.0d"),
+            _img(new_id("image/ch5c_recipe", used), PICS + "aeronautic_core_recipe.png", "0.0d", "13.75d", "20.5d", "4.0d"),
+        ],
+        "order_index": snbt.Num("4"), "progression_mode": "flexible",
+        "quests": quests,
+    }
+    lang["chapter.%s.title" % cid] = "&aChapter 5&r: &bThe Aeronautic Core"
+    lang["chapter.%s.chapter_subtitle" % cid] = ["Aeronautics' own ATM Star"]
+    lang["quest.%s.title" % core["id"]] = "&b&lAeronautic &f&lCore"
+    lang["quest.%s.quest_subtitle" % core["id"]] = "Every airship you ever built, in one part"
+    lang["quest.%s.quest_desc" % core["id"]] = [
+        "&bATM10 Aeronautics&r ends here. Where ATM10 has its &6ATM Star&r, Aeronautics has the &bAeronautic Core&r.",
+        "",
+        "Build its five components, each from one corner of airship engineering: &dlift&r, &estability&r, "
+        "&bthrust&r, &aguidance&r and &6power&r. Then join them round 4 &dUnobtainium-Vibranium Alloy&r ingots "
+        "and 4 &bSmart Propellers&r in a 5 by 5 &6Mechanical Crafter&r grid.",
+        "",
+        "{image:atm10e:textures/questpics/aeronautic_core_recipe.png width:308 height:60 align:center}",
+        "",
+        "The Core is one of the five parts of the &dExtended ATM Star&r in &aChapter 6&r.",
+    ]
+    log.append("chapter5   %s: Aeronautic Core %s from %s" % (cid, core["id"], ", ".join(deps)))
+    return {"data": data, "dirty": True, "file": "chapter_5_aeronautic_core.snbt", "src": "ATM10E"}
+
+
+def extended_star_chapter(chapters, lang, used, log, core_quest):
+    """Chapter 6: the Extended ATM Star at the centre, its five parts on a pentagon around it,
+    the Star Altar and the recipe card below. Returns the chapter entry for build()'s `chapters`.
+
+    All the Mons' Master Ball quest is taken out of Chapter 3 (step 2 brings it there) and
+    reused here, so its id, text and rewards carry over."""
+    sc, star = find_quest(chapters, STAR_QUEST)
+    _, mb = find_quest(chapters, MASTER_BALL_QUEST)
+    sc["data"]["quests"].remove(mb)
+    sc["dirty"] = True
+
+    cid = new_id("chapter/extended_star", used)
+    centre = new_id("quest/extended_atm_star", used)
+
+    def part(name, item, x, y, deps):
+        q = {"id": new_id("quest/" + name, used), "shape": "octagon", "size": snbt.Num("2.5d"),
+             "x": snbt.Num(x), "y": snbt.Num(y), "tasks": [_item_task("task/" + name, item, used)]}
+        if deps:
+            q["dependencies"] = deps
+        return q
+
+    # a pentagon around the star, one point per part, ATM10's own star on top
+    atm = part("ext_part_atm_star", "allthetweaks:atm_star", "0.0d", "-6.5d", [STAR_QUEST])
+    pika = part("ext_part_pika_star", "allthemons:shiny_pika_star", "6.25d", "-2.0d", [PIKA_STAR_QUEST])
+    patrick = part("ext_part_patrick_star", "allthetweaks:patrick_star", "-6.25d", "-2.0d", [PATRICK_STAR_QUEST])
+    core = part("ext_part_aeronautic_core", "atm10e:aeronautic_core", "-3.75d", "5.25d", [core_quest])
+    mb["x"], mb["y"], mb["size"], mb["shape"] = snbt.Num("3.75d"), snbt.Num("5.25d"), snbt.Num("2.5d"), "octagon"
+    parts = [atm, patrick, pika, core, mb]
+    final = {"id": centre, "shape": "pentagon", "size": snbt.Num("5.0d"), "icon_scale": snbt.Num("1.1d"),
+             "x": snbt.Num("0.0d"), "y": snbt.Num("0.0d"), "dependencies": [q["id"] for q in parts],
+             "tasks": [_item_task("task/extended_atm_star", "atm10e:extended_atm_star", used)],
+             "rewards": [{"id": new_id("reward/extended_star_xp", used), "type": "xp_levels", "xp_levels": snbt.Num("100")}]}
+    data = {
+        "default_hide_dependency_lines": False, "default_quest_shape": "", "filename": "chapter_6_extended_star",
+        "group": MAIN_GROUP, "icon": {"id": "atm10e:extended_atm_star"}, "id": cid,
+        "images": [
+            _img(new_id("image/ch5_chapter", used), PICS + "chapter_6.png", "0.0d", "-12.25d", "12.4d", "2.0d"),
+            _img(new_id("image/ch5_title", used), PICS + "extended_star_title.png", "0.0d", "-9.75d", "18.4d", "2.0d"),
+            _img(new_id("image/ch5_recipe", used), PICS + "extended_star_recipe.png", "0.0d", "11.5d", "17.25d", "4.0d"),
+        ],
+        "order_index": snbt.Num("5"), "progression_mode": "flexible",
+        "quest_links": [{"id": new_id("link/ch5_star_altar", used), "linked_quest": STAR_ALTAR_QUEST,
+                         "shape": "hexagon", "size": snbt.Num("2.0d"), "x": snbt.Num("0.0d"), "y": snbt.Num("7.25d")}],
+        "quests": [final] + parts,
+    }
+
+    lang["chapter.%s.title" % cid] = "&aChapter 6&r: &dThe Extended ATM Star"
+    lang["chapter.%s.chapter_subtitle" % cid] = ["Every pack's capstone, fused into one"]
+    lang["quest.%s.title" % centre] = "&d&lExtended &6&lATM Star"
+    lang["quest.%s.quest_subtitle" % centre] = "The end of All The Mods 10 Extended"
+    lang["quest.%s.quest_desc" % centre] = [
+        "Each pack in &dATM10E&r ends in a capstone. This is where they become one.",
+        "",
+        "Fuse these five on the &6Runic Star Altar&r:",
+        "&6ATM Star&r: the end of All the Mods 10, built in &aChapter 3&r.",
+        "&dPatrick Star&r: ATM10's other star, also from &aChapter 3&r.",
+        "&eShiny Pika Star&r: the end of All the Mons, from &aChapter 4&r.",
+        "&bAeronautic Core&r: the end of Aeronautics, from &aChapter 5&r.",
+        "&5Master Ball&r: the &5Master Ball&r chapter in the &cCobblemon&r group shows how.",
+        "",
+        "{image:atm10e:textures/questpics/extended_star_recipe.png width:259 height:60 align:center}",
+        "",
+        "Hold it, and you have finished &dAll The Mods 10 Extended&r.",
+    ]
+    lang["quest.%s.title" % atm["id"]] = "&6&lATM Star"
+    lang["quest.%s.quest_subtitle" % atm["id"]] = "All the Mods 10's capstone"
+    lang["quest.%s.quest_desc" % atm["id"]] = [
+        "The first part is the &6ATM Star&r itself, made on the &6Runic Star Altar&r.",
+        "",
+        "&aChapter 3&r walks through every part of it.",
+    ]
+    lang["quest.%s.title" % patrick["id"]] = "&d&lPatrick &a&lStar"
+    lang["quest.%s.quest_subtitle" % patrick["id"]] = "ATM10's other star"
+    lang["quest.%s.quest_desc" % patrick["id"]] = [
+        "The second part is a fresh &dPatrick Star&r. The ATM Star eats one, so you need another.",
+        "",
+        "Craft it from concrete in the shape of a star, or on the &6Runic Star Altar&r. &aChapter 3&r's "
+        "&dPatrick Star&r quest shows the recipe.",
+    ]
+    lang["quest.%s.title" % pika["id"]] = "&e&lShiny Pika Star"
+    lang["quest.%s.quest_subtitle" % pika["id"]] = "All the Mons' capstone"
+    lang["quest.%s.quest_desc" % pika["id"]] = [
+        "The third part is the &eShiny Pika Star&r: ten regional Pika Stars and a ritual with Kurt.",
+        "",
+        "&aChapter 4&r walks through it.",
+    ]
+    lang["quest.%s.title" % core["id"]] = "&b&lAeronautic &f&lCore"
+    lang["quest.%s.quest_subtitle" % core["id"]] = "Aeronautics' capstone"
+    lang["quest.%s.quest_desc" % core["id"]] = [
+        "The fourth part is the &bAeronautic Core&r: five airship components in one.",
+        "",
+        "&aChapter 5&r walks through it.",
+    ]
+    lang["quest.%s.title" % mb["id"]] = "&5&lMaster &c&lBall"
+    lang["quest.%s.quest_subtitle" % mb["id"]] = "The ball that never misses"
+    lang["quest.%s.quest_desc" % mb["id"]] = [
+        "The fifth part is a &5Master Ball&r, the rarest Poké Ball there is.",
+        "",
+        "The &5Master Ball&r chapter in the &cCobblemon&r group shows how to craft one.",
+    ]
+    log.append("chapter6   %s: Extended ATM Star %s from %s" % (cid, centre, ", ".join(q["id"] for q in parts)))
+    return {"data": data, "dirty": True, "file": "chapter_6_extended_star.snbt", "src": "ATM10E"}
+
+
+def main_questline(chapters, lang, used, log):
+    """Number every main chapter: Pika Star is Chapter 4, Creative Chapter 7, each with an
+    ATM10-style "CHAPTER N" banner. (Chapters 5 and 6 are ATM10E's own and made numbered.)"""
+    pika, creative = chapters[PIKA_CHAPTER], chapters[CREATIVE_CHAPTER]
+    pika["data"]["order_index"] = snbt.Num("3")
+    creative["data"]["order_index"] = snbt.Num("6")
+    lang["chapter.%s.title" % PIKA_CHAPTER] = "&aChapter 4&r: &eThe Pika Star"
+    lang["chapter.%s.title" % CREATIVE_CHAPTER] = "&aChapter 7&r: &dCreative"
+    if not any(i["image"].startswith(PICS) for i in pika["data"].get("images", [])):
+        pika["data"].setdefault("images", []).extend([
+            _img(new_id("image/ch4_chapter", used), PICS + "chapter_4.png", "0.0d", "-16.0d", "12.4d", "2.0d"),
+            _img(new_id("image/ch4_title", used), PICS + "pika_star_title.png", "0.0d", "-13.75d", "12.2d", "2.0d"),
+        ])
+    for im in creative["data"].get("images", []):
+        if im["image"] == "atm:textures/questpics/chap3/creative_chap4.png":   # ATM10's "CHAPTER 4"
+            im["image"] = PICS + "chapter_7.png"
+            im["width"] = snbt.Num("12.4d")
+    pika["dirty"] = creative["dirty"] = True
+    log.append("chapters   Pika Star = Chapter 4, Creative = Chapter 7, with chapter banners")
+
+
+def extend_welcome(chapters, lang, used, log, centre):
+    """The welcome page: ATM10E's logo, level; the welcome quests; and the Extended ATM Star,
+    linked from Chapter 6, as the centrepiece. ATM's Discord arrow goes: ATM10E is private."""
     wc = chapters[WELCOME_CHAPTER]
-    for im in wc["data"].get("images", []):
+    d = wc["data"]
+    d["images"] = [im for im in d.get("images", []) if im["id"] != WELCOME_DISCORD]
+    for im in d["images"]:
         if im["id"] == WELCOME_LOGO:
             im["image"] = LOGO[0]
             im["width"], im["height"] = snbt.Num("%.1fd" % LOGO[1]), snbt.Num("%.1fd" % LOGO[2])
-            im["y"] = snbt.Num("-5.0d")
+            im["x"], im["y"], im["rotation"] = snbt.Num("0.0d"), snbt.Num("-5.25d"), snbt.Num(LOGO_ROTATION)
+    if not any(im["image"] == PICS + "extended_star_title.png" for im in d["images"]):
+        d["images"].append(_img(new_id("image/welcome_ext_title", used), PICS + "extended_star_title.png",
+                                "0.0d", "7.0d", "11.0d", "1.2d"))
+    for q in d["quests"]:
+        if q["id"] == WELCOME_HOME:
+            q["icon"] = {"components": {"ftbquests:icon": LOGO[0]}, "id": "ftbquests:custom_icon"}
+        if q["id"] == WELCOME_LICENSE:
+            q["y"] = snbt.Num("9.5d")
+    links = d.setdefault("quest_links", [])
+    if not any(l["linked_quest"] == centre for l in links):
+        links.append({"id": new_id("link/welcome_extended_star", used), "linked_quest": centre,
+                      "shape": "pentagon", "size": snbt.Num("4.0d"), "x": snbt.Num("0.0d"), "y": snbt.Num("4.0d")})
     lang["quest.%s.title" % WELCOME_HOME] = "&dWelcome to All The Mods 10 Extended!"
     lang["quest.%s.quest_desc" % WELCOME_HOME] = [
-        "&6ATM10E&r puts three packs together: &6All the Mods 10&r, &bATM10 Aeronautics&r and "
+        "&dATM10E&r puts three packs together: &6All the Mods 10&r, &bATM10 Aeronautics&r and "
         "&cAll the Mons&r. Their mods and their quest chapters are all here, in one book.",
         "",
-        "Play it your own way. The goal at the end is the &6Extended ATM Star&r: the quest below explains it.",
+        "Play it your own way. The &aMain Questline&r leads to the goal: the &dExtended ATM Star&r below, "
+        "fused from every pack's capstone.",
         "",
         "&7ATM10E is a private pack, so ask about it in our own Discord. The ATM Discord only supports ATM10.",
     ]
-    star_id = new_id("quest/extended_star_intro", used)
-    intro = {
-        "id": star_id, "icon": {"id": "allthetweaks:atm_star"}, "shape": "gear", "size": snbt.Num("2.0d"),
-        "x": snbt.Num("0.0d"), "y": snbt.Num("3.0d"), "dependencies": [WELCOME_HOME],
-        "tasks": [{"id": new_id("task/extended_star_intro", used), "type": "checkmark"}],
-    }
-    wc["data"]["quests"].append(intro)
-    place_free(wc["data"], intro, near=(0.0, 3.0))
-    lang["quest.%s.title" % star_id] = "&6The Extended ATM Star"
-    lang["quest.%s.quest_subtitle" % star_id] = "The goal at the end of ATM10E"
-    lang["quest.%s.quest_desc" % star_id] = [
-        "ATM10E ends with the &6Extended ATM Star&r. You make it on the &6Star Altar&r with ATM10's recipe, "
-        "plus one part from each of the other two packs:",
-        "",
-        "&5Master Ball&r: the &cAll the Mons&r part. The &5Master Ball&r chapter in the &cCobblemon&r group "
-        "shows how to craft one.",
-        "",
-        "&bAeronautic Core&r: the &bAeronautics&r part, an ATM10E item built from late-game airship parts "
-        "in a &6Mechanical Crafter&r.",
-        "",
-        "Follow &aChapter 3: The ATM Star&r. Both new parts have their own quests beside the Star.",
-        "",
-        "All the Mons' &ePika Star&r stays as a separate capstone of its own.",
-    ]
     wc["dirty"] = True
-    log.append("welcome    ATM10E logo, welcome text, Extended Star quest %s at %s, %s"
-               % (star_id, intro["x"], intro["y"]))
-    return star_id
+    log.append("welcome    ATM10E logo (rotation %s), Extended ATM Star %s linked as the centrepiece" % (LOGO_ROTATION, centre))
 
 
 def find_quest(chapters, qid):
@@ -439,45 +677,14 @@ def build():
                 c["dirty"] = True
                 log.append("renamed    %-28s %s Eternal Starlight ids updated" % (c["file"], q["id"]))
 
-    # 4. Extended ATM Star: Master Ball + Aeronautic Core join the ring
-    sc, star = find_quest(chapters, STAR_QUEST)
-    _, mb = find_quest(chapters, MASTER_BALL_QUEST)
-    place_free(sc["data"], mb, near=(-3.75, -5.25))
-    log.append("star       Master Ball quest at %s, %s" % (mb["x"], mb["y"]))
-    core_id = new_id("quest/aeronautic_core", used)
-    core = {
-        "id": core_id, "shape": "octagon", "size": snbt.Num("2.5d"),
-        "x": snbt.Num("3.75d"), "y": snbt.Num("-5.25d"),
-        "tasks": [{"id": new_id("task/aeronautic_core", used),
-                   "item": {"count": snbt.Num("1"), "id": "atm10e:aeronautic_core"}, "type": "item"}],
-        "rewards": [
-            {"id": new_id("reward/core_atm", used), "item": {"count": snbt.Num("1"), "id": "allthemodium:allthemodium_block"}, "type": "item"},
-            {"id": new_id("reward/core_vib", used), "item": {"count": snbt.Num("1"), "id": "allthemodium:vibranium_block"}, "type": "item"},
-            {"id": new_id("reward/core_unob", used), "item": {"count": snbt.Num("1"), "id": "allthemodium:unobtainium_block"}, "type": "item"},
-            {"id": new_id("reward/core_xp", used), "type": "xp_levels", "xp_levels": snbt.Num("10")},
-        ],
-    }
-    sc["data"]["quests"].append(core)
-    place_free(sc["data"], core, near=(3.75, -5.25))
-    log.append("star       Aeronautic Core quest at %s, %s" % (core["x"], core["y"]))
-    star.setdefault("dependencies", []).extend([MASTER_BALL_QUEST, core_id])
-    sc["dirty"] = True
-    lang["quest.%s.title" % core_id] = "&b&lAeronautic &f&lCore"
-    lang["quest.%s.quest_subtitle" % core_id] = "&oEvery airship you ever built, in one part."
-    lang["quest.%s.quest_desc" % core_id] = [
-        "The &6Extended ATM Star&r asks for one part from the skies.",
-        "",
-        "Build it in a &6Mechanical Crafter&r grid (5 by 5): &bPearlescent Levitite&r, &bGyroscopic Mechanisms&r, an "
-        "&bIon Thruster&r, a &bTier 4 Propulsion Upgrade&r, &bSmart Propellers&r, an &bEngine Assembly&r and "
-        "&dUnobtainium Plates&r. Check the recipe viewer for the layout.",
-        "",
-        "The &bAeronautics&r chapters in the &bCreate&r group teach every one of those parts.",
-    ]
-    lang["quest.%s.quest_desc" % STAR_QUEST] = (
-        ["&6ATM10E&r: this is the &6Extended ATM Star&r. On top of ATM10's parts it also needs a "
-         "&5Master Ball&r and an &bAeronautic Core&r, so the Star Altar takes 20 items.", ""]
-        + list(lang.get("quest.%s.quest_desc" % STAR_QUEST) or []))
-    log.append("star       Extended ATM Star needs %s (Master Ball) + %s (Aeronautic Core)" % (MASTER_BALL_QUEST, core_id))
+    # 4. Chapter 5, the Aeronautic Core (Aeronautics' own ATM Star), and Chapter 6, the Extended
+    #    ATM Star: every capstone fused. Chapter 3 keeps ATM10's own ATM Star; All the Mons'
+    #    Master Ball quest moves from Chapter 3 into Chapter 6.
+    core = aeronautic_core_chapter(lang, used, log)
+    chapters[core["data"]["id"]] = core
+    ch5 = extended_star_chapter(chapters, lang, used, log, core["data"]["quests"][0]["id"])
+    chapters[ch5["data"]["id"]] = ch5
+    main_questline(chapters, lang, used, log)
 
     # 5. Cobblemon's Getting Started opens from chapter 1's first quest
     _, root = find_quest(chapters, COBBLEMON_ROOT)
@@ -492,8 +699,8 @@ def build():
     lang["file.0000000000000001.title"] = "All The Mods 10 Extended"
     lang["chapter_group.52E24F4D0DDFF37E.title"] = "&cCobblemon"
 
-    # 5b. welcome page: ATM10E logo, ATM10E welcome, the Extended ATM Star explained
-    extend_welcome(chapters, lang, used, log)
+    # 5b. welcome page: ATM10E's logo and welcome, the Extended ATM Star as its centrepiece
+    extend_welcome(chapters, lang, used, log, ch5["data"]["quests"][0]["id"])
 
     # 6. groups and chapter placement
     groups = list(base.groups)
