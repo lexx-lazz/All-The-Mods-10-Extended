@@ -13,29 +13,40 @@
 			height: 5.6d
 			id: "4DCA427C4A2193B3"
 			image: "atm10e:textures/logo.png"
-			rotation: 8.0d
+			rotation: 4.0d
 			width: 5.0d
 			x: 0.0d
-			y: -5.0d
+			y: -5.25d
 		}
 		{
-			click_action: "open_uri:https://discord.gg/allthemods"
-			height: 1.0d
-			id: "35330639CC2CF5EF"
-			image: "ftbchunks:textures/waypoint_default.png"
-			rotation: 180.0d
-			width: 1.0d
+			height: 1.2d
+			id: "624B49C61CB5F827"
+			image: "atm10e:textures/questpics/extended_star_title.png"
+			rotation: 0.0d
+			width: 11.0d
 			x: 0.0d
-			y: 1.5d
+			y: 7.0d
 		}
 	]
 	order_index: 0
 	progression_mode: "flexible"
-	quest_links: []
+	quest_links: [
+		{
+			id: "16C755AE40252E6B"
+			linked_quest: "6E34EF88174B5A18"
+			shape: "pentagon"
+			size: 4.0d
+			x: 0.0d
+			y: 4.0d
+		}
+	]
 	quests: [
 		{
 			icon: {
-				id: "allthetweaks:atm_star"
+				components: {
+					"ftbquests:icon": "atm10e:textures/logo.png"
+				}
+				id: "ftbquests:custom_icon"
 			}
 			icon_scale: 0.9d
 			id: "3BC0A50886A3222B"
@@ -175,24 +186,7 @@
 				}
 			]
 			x: 0.0d
-			y: 4.5d
-		}
-		{
-			id: "645B9646A9323949"
-			icon: {
-				id: "allthetweaks:atm_star"
-			}
-			shape: "gear"
-			size: 2.0d
-			x: 0.0d
-			y: 3.0d
-			dependencies: ["3BC0A50886A3222B"]
-			tasks: [
-				{
-					id: "2103DD15D779CF7F"
-					type: "checkmark"
-				}
-			]
+			y: 9.5d
 		}
 	]
 }

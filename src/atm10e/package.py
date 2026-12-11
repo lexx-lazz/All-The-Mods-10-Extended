@@ -218,6 +218,9 @@ def stamp_version():
                     f.write(t2)
 
 
+PATCH_NAME = "ATM10E-%s-patch-extract-into-profile.zip"
+
+
 def _vkey(v):
     return tuple(int(x) for x in v.split("."))
 
@@ -256,10 +259,13 @@ def patch_zip():
                              if n not in old_f or old_f[n].CRC != i.CRC or old_f[n].file_size != i.file_size
                              or cur.read(i) != old.read(old_f[n]))
             gone = sorted(set(old_f) - set(new_f))
-            out = os.path.join(settings.DIST, "ATM10E-%s-patch.zip" % APP_VERSION)
+            # named so nobody mistakes it for the importable zip: it has no manifest.json
+            out = os.path.join(settings.DIST, PATCH_NAME % APP_VERSION)
             readme = "ATM10E-%s-patch.txt" % APP_VERSION
             note = [
                 "ATM10E %s patch, for a profile on ATM10E %s or later." % (APP_VERSION, base),
+                "",
+                "Do not import this zip in CurseForge: it only updates a profile you already have.",
                 "",
                 "1. In CurseForge, right-click the ATM10E profile and choose Open Folder.",
                 "2. Extract this zip into that folder. Replace the files when asked.",

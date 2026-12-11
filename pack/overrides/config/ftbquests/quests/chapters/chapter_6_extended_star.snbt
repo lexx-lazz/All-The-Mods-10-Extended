@@ -1,0 +1,205 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "chapter_6_extended_star"
+	group: "2084F3F6FB861C5B"
+	icon: {
+		id: "atm10e:extended_atm_star"
+	}
+	id: "15A99F56D8C18E09"
+	images: [
+		{
+			height: 2.0d
+			id: "7824927297512110"
+			image: "atm10e:textures/questpics/chapter_6.png"
+			rotation: 0.0d
+			width: 12.4d
+			x: 0.0d
+			y: -12.25d
+		}
+		{
+			height: 2.0d
+			id: "3725E5121A96059A"
+			image: "atm10e:textures/questpics/extended_star_title.png"
+			rotation: 0.0d
+			width: 18.4d
+			x: 0.0d
+			y: -9.75d
+		}
+		{
+			height: 4.0d
+			id: "0F65BEE1F3C30122"
+			image: "atm10e:textures/questpics/extended_star_recipe.png"
+			rotation: 0.0d
+			width: 17.25d
+			x: 0.0d
+			y: 11.5d
+		}
+	]
+	order_index: 5
+	progression_mode: "flexible"
+	quest_links: [
+		{
+			id: "4EFEBBF2C4A5943A"
+			linked_quest: "70CCE558E03227AB"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 7.25d
+		}
+	]
+	quests: [
+		{
+			id: "6E34EF88174B5A18"
+			shape: "pentagon"
+			size: 5.0d
+			icon_scale: 1.1d
+			x: 0.0d
+			y: 0.0d
+			dependencies: [
+				"79454C47FC10B686"
+				"44B25F014E88F1C6"
+				"5AAE8EEDC9EECD29"
+				"7E8C90D08FCAC102"
+				"47E35A6182A87276"
+			]
+			tasks: [
+				{
+					id: "37F85AA576CAC909"
+					item: {
+						count: 1
+						id: "atm10e:extended_atm_star"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2E572C62603B7C44"
+					type: "xp_levels"
+					xp_levels: 100
+				}
+			]
+		}
+		{
+			id: "79454C47FC10B686"
+			shape: "octagon"
+			size: 2.5d
+			x: 0.0d
+			y: -6.5d
+			tasks: [
+				{
+					id: "6337B0D02FCB1011"
+					item: {
+						count: 1
+						id: "allthetweaks:atm_star"
+					}
+					type: "item"
+				}
+			]
+			dependencies: ["05850541675B2493"]
+		}
+		{
+			id: "44B25F014E88F1C6"
+			shape: "octagon"
+			size: 2.5d
+			x: -6.25d
+			y: -2.0d
+			tasks: [
+				{
+					id: "490B0BED4E930A03"
+					item: {
+						count: 1
+						id: "allthetweaks:patrick_star"
+					}
+					type: "item"
+				}
+			]
+			dependencies: ["17542D7633FBF098"]
+		}
+		{
+			id: "5AAE8EEDC9EECD29"
+			shape: "octagon"
+			size: 2.5d
+			x: 6.25d
+			y: -2.0d
+			tasks: [
+				{
+					id: "44CF6BBB9A081564"
+					item: {
+						count: 1
+						id: "allthemons:shiny_pika_star"
+					}
+					type: "item"
+				}
+			]
+			dependencies: ["7A0693A3016549F6"]
+		}
+		{
+			id: "7E8C90D08FCAC102"
+			shape: "octagon"
+			size: 2.5d
+			x: -3.75d
+			y: 5.25d
+			tasks: [
+				{
+					id: "16C0691DA63CC532"
+					item: {
+						count: 1
+						id: "atm10e:aeronautic_core"
+					}
+					type: "item"
+				}
+			]
+			dependencies: ["0F6B710CA546F993"]
+		}
+		{
+			id: "47E35A6182A87276"
+			rewards: [
+				{
+					id: "68FA410F62F021A9"
+					item: {
+						count: 1
+						id: "allthemons:allthemodium_ball"
+					}
+					type: "item"
+				}
+				{
+					id: "67BD4E7CFBD9BB21"
+					item: {
+						count: 1
+						id: "allthemons:vibranium_ball"
+					}
+					type: "item"
+				}
+				{
+					id: "2A539AF1B7075C05"
+					item: {
+						count: 1
+						id: "allthemons:unobtainium_ball"
+					}
+					type: "item"
+				}
+				{
+					id: "2DC9941067B54908"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "octagon"
+			size: 2.5d
+			tasks: [
+				{
+					id: "0BC7C23D22A02ECF"
+					item: {
+						count: 1
+						id: "cobblemon:master_ball"
+					}
+					type: "item"
+				}
+			]
+			x: 3.75d
+			y: 5.25d
+		}
+	]
+}

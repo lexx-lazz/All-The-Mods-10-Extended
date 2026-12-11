@@ -11,9 +11,9 @@
 		{
 			height: 2.0d
 			id: "363461404F47C4F4"
-			image: "atm:textures/questpics/chap3/creative_chap4.png"
+			image: "atm10e:textures/questpics/chapter_7.png"
 			rotation: -90.0d
-			width: 10.415584415584416d
+			width: 12.4d
 			x: -1.0d
 			y: -4.0d
 		}
@@ -81,8 +81,8 @@
 			y: 3.5d
 		}
 	]
-	order_index: 3
-	quest_links: [ ]
+	order_index: 6
+	quest_links: []
 	quests: [
 		{
 			dependencies: [
@@ -125,11 +125,16 @@
 			]
 			shape: "pentagon"
 			size: 2.0d
-			tasks: [{
-				id: "0A47948D921AFC10"
-				item: { count: 1, id: "allthetweaks:atm_star" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "0A47948D921AFC10"
+					item: {
+						count: 1
+						id: "allthetweaks:atm_star"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: 2.0d
 		}
@@ -177,52 +182,79 @@
 				{
 					count: 4L
 					id: "30026129352C0400"
-					item: { count: 1, id: "forbidden_arcanus:rune_block" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:rune_block"
+					}
 					type: "item"
 				}
 				{
 					id: "3D83108EE90D57D2"
-					item: { count: 1, id: "forbidden_arcanus:quantum_injector" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:quantum_injector"
+					}
 					type: "item"
 				}
 				{
 					count: 5L
 					id: "6EBC44E6FDA8A350"
-					item: { count: 1, id: "forbidden_arcanus:arcane_crystal_block" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_crystal_block"
+					}
 					type: "item"
 				}
 				{
 					count: 4L
 					id: "5505E283F8AD3836"
-					item: { count: 1, id: "forbidden_arcanus:arcane_polished_darkstone_pillar" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_polished_darkstone_pillar"
+					}
 					type: "item"
 				}
 				{
 					count: 4L
 					id: "4195C1BD50752800"
-					item: { count: 1, id: "forbidden_arcanus:arcane_polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 19L
 					id: "37611E2C947B4D12"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone_stairs" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone_stairs"
+					}
 					type: "item"
 				}
 				{
 					id: "722BF5811AE5CD2C"
-					item: { count: 1, id: "forbidden_arcanus:gilded_chiseled_polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:gilded_chiseled_polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 16L
 					id: "7E2C80E3065D9F70"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					id: "1A074A68B6495F89"
-					item: { count: 1, id: "modern_industrialization:runic_crucible" }
+					item: {
+						count: 1
+						id: "modern_industrialization:runic_crucible"
+					}
 					type: "item"
 				}
 			]
@@ -276,83 +308,125 @@
 			tasks: [
 				{
 					id: "13537E6BC509C205"
-					item: { count: 1, id: "modern_industrialization:auto_forge" }
+					item: {
+						count: 1
+						id: "modern_industrialization:auto_forge"
+					}
 					type: "item"
 				}
 				{
 					id: "1C16EA0ED72AA58D"
-					item: { count: 1, id: "forbidden_arcanus:quantum_injector" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:quantum_injector"
+					}
 					type: "item"
 				}
 				{
 					id: "7132EDBAF11818AF"
-					item: { count: 1, id: "forbidden_arcanus:hephaestus_forge_tier_5" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:hephaestus_forge_tier_5"
+					}
 					type: "item"
 				}
 				{
 					count: 8L
 					id: "3898B85A22E7379E"
-					item: { count: 1, id: "forbidden_arcanus:darkstone_pedestal" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:darkstone_pedestal"
+					}
 					type: "item"
 				}
 				{
 					count: 9L
 					id: "2B28D1AD78B524D7"
-					item: { count: 1, id: "forbidden_arcanus:gilded_chiseled_polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:gilded_chiseled_polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 4L
 					id: "4F50E1232E3644B7"
-					item: { count: 1, id: "forbidden_arcanus:chiseled_arcane_polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:chiseled_arcane_polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 4L
 					id: "0DEBFF0F14C61C43"
-					item: { count: 1, id: "forbidden_arcanus:arcane_crystal_obelisk" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_crystal_obelisk"
+					}
 					type: "item"
 				}
 				{
 					count: 24L
 					id: "5B8929528E39AB08"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone_slab" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone_slab"
+					}
 					type: "item"
 				}
 				{
 					count: 32L
 					id: "44FD818326EEC3AD"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone_stairs" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone_stairs"
+					}
 					type: "item"
 				}
 				{
 					count: 8L
 					id: "011E30F347E83CB2"
-					item: { count: 1, id: "forbidden_arcanus:arcane_polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 4L
 					id: "17E7292A23B7575C"
-					item: { count: 1, id: "forbidden_arcanus:rune_block" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:rune_block"
+					}
 					type: "item"
 				}
 				{
 					count: 64L
 					id: "427E0446EBF8DB9C"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 64L
 					id: "32A9FB970942639D"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 8L
 					id: "1F7290B6CB87B34C"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone"
+					}
 					type: "item"
 				}
 			]
@@ -361,17 +435,24 @@
 		}
 		{
 			id: "1FC1588A131B6A4A"
-			rewards: [{
-				id: "5D29E66729AD6F6D"
-				type: "xp_levels"
-				xp_levels: 10
-			}]
+			rewards: [
+				{
+					id: "5D29E66729AD6F6D"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
 			shape: "hexagon"
-			tasks: [{
-				id: "5B01815F8338D67D"
-				item: { count: 1, id: "modern_industrialization:star_altar" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "5B01815F8338D67D"
+					item: {
+						count: 1
+						id: "modern_industrialization:star_altar"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: 0.5d
 		}
@@ -419,77 +500,116 @@
 			tasks: [
 				{
 					id: "7A2327D70A6D7B81"
-					item: { count: 1, id: "modern_industrialization:runic_enchanter" }
+					item: {
+						count: 1
+						id: "modern_industrialization:runic_enchanter"
+					}
 					type: "item"
 				}
 				{
 					id: "61ADB88357040DC1"
-					item: { count: 1, id: "forbidden_arcanus:quantum_injector" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:quantum_injector"
+					}
 					type: "item"
 				}
 				{
 					count: 4L
 					id: "4994EFF3C153220F"
-					item: { count: 1, id: "minecraft:soul_lantern" }
+					item: {
+						count: 1
+						id: "minecraft:soul_lantern"
+					}
 					type: "item"
 				}
 				{
 					id: "5BCD83C6A9F1AE62"
-					item: { count: 1, id: "minecraft:enchanting_table" }
+					item: {
+						count: 1
+						id: "minecraft:enchanting_table"
+					}
 					type: "item"
 				}
 				{
 					count: 8L
 					id: "2B37453057B67C7F"
-					item: { count: 1, id: "forbidden_arcanus:darkstone_pedestal" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:darkstone_pedestal"
+					}
 					type: "item"
 				}
 				{
 					count: 12L
 					id: "2C465A0C9D467EE6"
-					item: { count: 1, id: "forbidden_arcanus:arcane_polished_darkstone_pillar" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_polished_darkstone_pillar"
+					}
 					type: "item"
 				}
 				{
 					count: 9L
 					id: "06B684FC67357904"
-					item: { count: 1, id: "forbidden_arcanus:gilded_chiseled_polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:gilded_chiseled_polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 20L
 					id: "47305ED54BCD86EE"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone_slab" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone_slab"
+					}
 					type: "item"
 				}
 				{
 					count: 42L
 					id: "66210A64E26E2AAD"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone_stairs" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone_stairs"
+					}
 					type: "item"
 				}
 				{
 					count: 16L
 					id: "111A01CE548EA9D2"
-					item: { count: 1, id: "forbidden_arcanus:rune_block" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:rune_block"
+					}
 					type: "item"
 				}
 				{
 					count: 12L
 					id: "41C5BF6EDEF88B0B"
-					item: { count: 1, id: "forbidden_arcanus:arcane_crystal_block" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_crystal_block"
+					}
 					type: "item"
 				}
 				{
 					count: 64L
 					id: "78C75365A80FF86C"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone"
+					}
 					type: "item"
 				}
 				{
 					count: 8L
 					id: "549AEB818E9FBE83"
-					item: { count: 1, id: "forbidden_arcanus:polished_darkstone" }
+					item: {
+						count: 1
+						id: "forbidden_arcanus:polished_darkstone"
+					}
 					type: "item"
 				}
 			]
@@ -520,11 +640,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "1F2FBA163417B722"
-				item: { count: 1, id: "powah:energy_cell_creative" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "1F2FBA163417B722"
+					item: {
+						count: 1
+						id: "powah:energy_cell_creative"
+					}
+					type: "item"
+				}
+			]
 			x: 2.0d
 			y: 5.5d
 		}
@@ -552,11 +677,46 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "1CE2A1DA52F7DED9"
-				item: { components: { "mekanism:energy": { energy_containers: [L;9223372036854775807L] }, "mekanism:side_config": { config: { energy: { eject: 1b, side: { back: "output", bottom: "output", front: "output", left: "output", right: "output", top: "output" } }, items: { side: { back: "input", bottom: "input", front: "output", left: "input", right: "input", top: "input" } } } } }, count: 1, id: "mekanism:creative_energy_cube" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "1CE2A1DA52F7DED9"
+					item: {
+						components: {
+							"mekanism:energy": {
+								energy_containers: [L; 9223372036854775807L]
+							}
+							"mekanism:side_config": {
+								config: {
+									energy: {
+										eject: 1b
+										side: {
+											back: "output"
+											bottom: "output"
+											front: "output"
+											left: "output"
+											right: "output"
+											top: "output"
+										}
+									}
+									items: {
+										side: {
+											back: "input"
+											bottom: "input"
+											front: "output"
+											left: "input"
+											right: "input"
+											top: "input"
+										}
+									}
+								}
+							}
+						}
+						count: 1
+						id: "mekanism:creative_energy_cube"
+					}
+					type: "item"
+				}
+			]
 			x: 3.5d
 			y: 5.5d
 		}
@@ -584,11 +744,20 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "28CF7D588D7A5D94"
-				item: { components: { "ironjetpacks:jetpack_id": "ironjetpacks:creative", "minecraft:rarity": "epic" }, count: 1, id: "ironjetpacks:jetpack" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "28CF7D588D7A5D94"
+					item: {
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:creative"
+							"minecraft:rarity": "epic"
+						}
+						count: 1
+						id: "ironjetpacks:jetpack"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: 6.5d
 		}
@@ -616,11 +785,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "396B0AA4DB69865D"
-				item: { count: 1, id: "pneumaticcraft:creative_compressed_iron_block" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "396B0AA4DB69865D"
+					item: {
+						count: 1
+						id: "pneumaticcraft:creative_compressed_iron_block"
+					}
+					type: "item"
+				}
+			]
 			x: 7.5d
 			y: 5.5d
 		}
@@ -648,11 +822,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "2FABE0B440708CBD"
-				item: { count: 1, id: "pneumaticcraft:creative_compressor" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "2FABE0B440708CBD"
+					item: {
+						count: 1
+						id: "pneumaticcraft:creative_compressor"
+					}
+					type: "item"
+				}
+			]
 			x: 9.0d
 			y: 5.5d
 		}
@@ -680,11 +859,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "7847F14EE9F89795"
-				item: { count: 1, id: "allthearcanistgear:creative_spell_book" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "7847F14EE9F89795"
+					item: {
+						count: 1
+						id: "allthearcanistgear:creative_spell_book"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: 8.0d
 		}
@@ -712,11 +896,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "32AF51D9DC702D32"
-				item: { count: 1, id: "ars_nouveau:creative_source_jar" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "32AF51D9DC702D32"
+					item: {
+						count: 1
+						id: "ars_nouveau:creative_source_jar"
+					}
+					type: "item"
+				}
+			]
 			x: 9.0d
 			y: 7.5d
 		}
@@ -744,11 +933,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "5B87D7736D0C2703"
-				item: { count: 1, id: "integrateddynamics:energy_battery_creative" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "5B87D7736D0C2703"
+					item: {
+						count: 1
+						id: "integrateddynamics:energy_battery_creative"
+					}
+					type: "item"
+				}
+			]
 			x: 3.5d
 			y: 7.5d
 		}
@@ -776,11 +970,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "7EF001DCBCF16E73"
-				item: { count: 1, id: "ae2:creative_energy_cell" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "7EF001DCBCF16E73"
+					item: {
+						count: 1
+						id: "ae2:creative_energy_cell"
+					}
+					type: "item"
+				}
+			]
 			x: 2.0d
 			y: 7.5d
 		}
@@ -802,11 +1001,16 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "66D07CEEB6655550"
-				item: { count: 1, id: "railcraft:creative_locomotive" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "66D07CEEB6655550"
+					item: {
+						count: 1
+						id: "railcraft:creative_locomotive"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: 5.0d
 		}
@@ -834,11 +1038,22 @@
 			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "377C33C915788F16"
-				item: { components: { "cyclopscore:fluid_content": { amount: 1000, id: "evilcraft:blood" } }, count: 1, id: "evilcraft:creative_blood_drop" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "377C33C915788F16"
+					item: {
+						components: {
+							"cyclopscore:fluid_content": {
+								amount: 1000
+								id: "evilcraft:blood"
+							}
+						}
+						count: 1
+						id: "evilcraft:creative_blood_drop"
+					}
+					type: "item"
+				}
+			]
 			x: 7.5d
 			y: 7.5d
 		}
@@ -874,11 +1089,13 @@
 				}
 			]
 			size: 1.2d
-			tasks: [{
-				biome: "minecraft:warm_ocean"
-				id: "3A1D32F6C816C3D2"
-				type: "biome"
-			}]
+			tasks: [
+				{
+					biome: "minecraft:warm_ocean"
+					id: "3A1D32F6C816C3D2"
+					type: "biome"
+				}
+			]
 			x: 5.5d
 			y: -8.5d
 		}
@@ -910,11 +1127,16 @@
 				}
 			]
 			shape: "hexagon"
-			tasks: [{
-				id: "7CB5927898DE12B0"
-				item: { count: 1, id: "allthetweaks:atm_star_block" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "7CB5927898DE12B0"
+					item: {
+						count: 1
+						id: "allthetweaks:atm_star_block"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: -7.0d
 		}
@@ -943,11 +1165,16 @@
 			]
 			shape: "pentagon"
 			size: 2.0d
-			tasks: [{
-				id: "24321595C5F52B83"
-				item: { count: 1, id: "allthetweaks:atm_star_shard" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "24321595C5F52B83"
+					item: {
+						count: 1
+						id: "allthetweaks:atm_star_shard"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: -3.0d
 		}
@@ -975,11 +1202,16 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			tasks: [{
-				id: "62068A985511BC38"
-				item: { count: 1, id: "forbidden_arcanus:sea_prism" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "62068A985511BC38"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:sea_prism"
+					}
+					type: "item"
+				}
+			]
 			x: 4.5d
 			y: -2.0d
 		}
@@ -1007,11 +1239,16 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			tasks: [{
-				id: "3037DBA8FE5A626A"
-				item: { count: 1, id: "forbidden_arcanus:terrastomp_prism" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "3037DBA8FE5A626A"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:terrastomp_prism"
+					}
+					type: "item"
+				}
+			]
 			x: 4.0d
 			y: -3.5d
 		}
@@ -1039,11 +1276,16 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			tasks: [{
-				id: "3DCEA2AA469E51D5"
-				item: { count: 1, id: "forbidden_arcanus:whirlwind_prism" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "3DCEA2AA469E51D5"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:whirlwind_prism"
+					}
+					type: "item"
+				}
+			]
 			x: 7.0d
 			y: -3.5d
 		}
@@ -1071,11 +1313,16 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			tasks: [{
-				id: "4A7B709BC4B3EFF8"
-				item: { count: 1, id: "forbidden_arcanus:smelter_prism" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "4A7B709BC4B3EFF8"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:smelter_prism"
+					}
+					type: "item"
+				}
+			]
 			x: 6.5d
 			y: -2.0d
 		}
@@ -1104,11 +1351,16 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			tasks: [{
-				id: "7506FBABAE45AB25"
-				item: { count: 1, id: "forbidden_arcanus:soul_binding_crystal" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "7506FBABAE45AB25"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:soul_binding_crystal"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: -4.5d
 		}
@@ -1133,11 +1385,16 @@
 			]
 			shape: "rsquare"
 			size: 1.2d
-			tasks: [{
-				id: "6E849DDBE1319A40"
-				item: { count: 1, id: "kubejs:atm_star_shard_1" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "6E849DDBE1319A40"
+					item: {
+						count: 1
+						id: "kubejs:atm_star_shard_1"
+					}
+					type: "item"
+				}
+			]
 			x: 5.5d
 			y: -5.5d
 		}
@@ -1162,11 +1419,16 @@
 			]
 			shape: "rsquare"
 			size: 1.2d
-			tasks: [{
-				id: "243AA6B32F9B4F79"
-				item: { count: 1, id: "kubejs:atm_star_shard_2" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "243AA6B32F9B4F79"
+					item: {
+						count: 1
+						id: "kubejs:atm_star_shard_2"
+					}
+					type: "item"
+				}
+			]
 			x: 8.0d
 			y: -4.0d
 		}
@@ -1191,11 +1453,16 @@
 			]
 			shape: "rsquare"
 			size: 1.2d
-			tasks: [{
-				id: "5A1B5978D8C2574C"
-				item: { count: 1, id: "kubejs:atm_star_shard_5" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "5A1B5978D8C2574C"
+					item: {
+						count: 1
+						id: "kubejs:atm_star_shard_5"
+					}
+					type: "item"
+				}
+			]
 			x: 3.0d
 			y: -4.0d
 		}
@@ -1220,11 +1487,16 @@
 			]
 			shape: "rsquare"
 			size: 1.2d
-			tasks: [{
-				id: "697C7D9A4E9466D9"
-				item: { count: 1, id: "kubejs:atm_star_shard_4" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "697C7D9A4E9466D9"
+					item: {
+						count: 1
+						id: "kubejs:atm_star_shard_4"
+					}
+					type: "item"
+				}
+			]
 			x: 3.5d
 			y: -1.0d
 		}
@@ -1249,22 +1521,32 @@
 			]
 			shape: "rsquare"
 			size: 1.2d
-			tasks: [{
-				id: "259990BB80D272C4"
-				item: { count: 1, id: "kubejs:atm_star_shard_3" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "259990BB80D272C4"
+					item: {
+						count: 1
+						id: "kubejs:atm_star_shard_3"
+					}
+					type: "item"
+				}
+			]
 			x: 7.5d
 			y: -1.0d
 		}
 		{
 			id: "7C9154EF6068BE27"
 			invisible: true
-			tasks: [{
-				id: "25AE4E531CE97B98"
-				item: { count: 1, id: "mekanism:crusher" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "25AE4E531CE97B98"
+					item: {
+						count: 1
+						id: "mekanism:crusher"
+					}
+					type: "item"
+				}
+			]
 			x: 6.5d
 			y: -4.5d
 		}
@@ -1296,11 +1578,16 @@
 			]
 			shape: "hexagon"
 			size: 1.2d
-			tasks: [{
-				id: "5009176C08B11874"
-				item: { count: 1, id: "actuallyadditions:atomic_reconstructor" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "5009176C08B11874"
+					item: {
+						count: 1
+						id: "actuallyadditions:atomic_reconstructor"
+					}
+					type: "item"
+				}
+			]
 			x: 1.0d
 			y: -4.5d
 		}
@@ -1322,11 +1609,16 @@
 					xp_levels: 10
 				}
 			]
-			tasks: [{
-				id: "47386367EF7911CB"
-				item: { count: 1, id: "actuallyadditions:lens_of_certain_death" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "47386367EF7911CB"
+					item: {
+						count: 1
+						id: "actuallyadditions:lens_of_certain_death"
+					}
+					type: "item"
+				}
+			]
 			x: 1.0d
 			y: -3.0d
 		}
@@ -1350,11 +1642,16 @@
 				}
 			]
 			shape: "square"
-			tasks: [{
-				id: "547CD5C257EE622C"
-				item: { count: 1, id: "actuallyadditions:lens_of_the_killer" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "547CD5C257EE622C"
+					item: {
+						count: 1
+						id: "actuallyadditions:lens_of_the_killer"
+					}
+					type: "item"
+				}
+			]
 			x: 1.0d
 			y: -1.5d
 		}
@@ -1399,12 +1696,25 @@
 			tasks: [
 				{
 					id: "5825A49FC04949D1"
-					item: { count: 1, id: "apothic_enchanting:infused_breath" }
+					item: {
+						count: 1
+						id: "apothic_enchanting:infused_breath"
+					}
 					type: "item"
 				}
 				{
 					id: "012550B8C5B1BBCC"
-					item: { components: { "minecraft:stored_enchantments": { levels: { "minecraft:mending": 1 } } }, count: 1, id: "minecraft:enchanted_book" }
+					item: {
+						components: {
+							"minecraft:stored_enchantments": {
+								levels: {
+									"minecraft:mending": 1
+								}
+							}
+						}
+						count: 1
+						id: "minecraft:enchanted_book"
+					}
 					type: "item"
 				}
 			]
@@ -1440,11 +1750,24 @@
 			]
 			shape: "pentagon"
 			size: 1.3d
-			tasks: [{
-				id: "4F0B4843BED80B46"
-				item: { components: { "minecraft:custom_name": "{\"extra\":[{\"italic\":false,\"text\":\"Infused Patrick Star\"}],\"text\":\"\"}", "minecraft:enchantments": { levels: { "minecraft:mending": 1 } } }, count: 1, id: "allthetweaks:patrick_star" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "4F0B4843BED80B46"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"extra\":[{\"italic\":false,\"text\":\"Infused Patrick Star\"}],\"text\":\"\"}"
+							"minecraft:enchantments": {
+								levels: {
+									"minecraft:mending": 1
+								}
+							}
+						}
+						count: 1
+						id: "allthetweaks:patrick_star"
+					}
+					type: "item"
+				}
+			]
 			x: 10.0d
 			y: -1.5d
 		}
@@ -1469,11 +1792,16 @@
 				}
 			]
 			size: 1.2d
-			tasks: [{
-				id: "1399A1FA540CF863"
-				item: { count: 1, id: "forbidden_arcanus:mundabitur_dust" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "1399A1FA540CF863"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:mundabitur_dust"
+					}
+					type: "item"
+				}
+			]
 			x: 3.5d
 			y: 1.5d
 		}
@@ -1498,11 +1826,16 @@
 				}
 			]
 			size: 1.2d
-			tasks: [{
-				id: "74C339EDFD72642A"
-				item: { count: 1, id: "forbidden_arcanus:corrupti_dust" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "74C339EDFD72642A"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:corrupti_dust"
+					}
+					type: "item"
+				}
+			]
 			x: 7.5d
 			y: 1.5d
 		}
@@ -1524,11 +1857,16 @@
 				}
 			]
 			shape: "diamond"
-			tasks: [{
-				id: "7F8F61CB2A5279F1"
-				item: { count: 1, id: "forbidden_arcanus:arcane_crystal" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "7F8F61CB2A5279F1"
+					item: {
+						count: 1
+						id: "forbidden_arcanus:arcane_crystal"
+					}
+					type: "item"
+				}
+			]
 			x: 2.0d
 			y: 1.5d
 		}

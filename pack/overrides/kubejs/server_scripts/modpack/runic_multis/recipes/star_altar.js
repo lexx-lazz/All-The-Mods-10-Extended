@@ -44,9 +44,16 @@ ServerEvents.recipes(allthemods => {
             .itemIn('allthetweaks:pulsating_black_hole')
             .itemIn('allthetweaks:dimensional_seed')
             .itemIn('allthetweaks:patrick_star')
-            .itemIn('cobblemon:master_ball') // ATM10E Extended Star: All the Mons piece
-            .itemIn('atm10e:aeronautic_core') // ATM10E Extended Star: Aeronautics piece
             .itemOut('allthetweaks:atm_star')
+
+    //ATM10E: the Extended ATM Star, the finale (Chapter 5): every pack's capstone fused on the Star Altar
+        allthemods.recipes.modern_industrialization.star_altar(2048, 600)
+            .itemIn('allthetweaks:atm_star')          // All the Mods 10
+            .itemIn('allthetweaks:patrick_star')      // All the Mods 10
+            .itemIn('allthemons:shiny_pika_star')     // All the Mons
+            .itemIn('atm10e:aeronautic_core')         // ATM10 Aeronautics
+            .itemIn('cobblemon:master_ball')          // All the Mons
+            .itemOut('atm10e:extended_atm_star')
 
     //ATM Star Shard
         allthemods.recipes.modern_industrialization.star_altar(2048, 200)
@@ -59,8 +66,6 @@ ServerEvents.recipes(allthemods => {
             .itemIn('forbidden_arcanus:mundabitur_dust')
             .itemIn('forbidden_arcanus:corrupti_dust')
             .itemIn(`allthetweaks:patrick_star[enchantments={levels:{"minecraft:mending":1}},custom_name='{"extra":[{"italic":false,"text":"Infused Patrick Star"}],"text":""}']`)
-            .itemIn('cobblemon:master_ball') // ATM10E Extended Star: All the Mons piece
-            .itemIn('atm10e:aeronautic_core') // ATM10E Extended Star: Aeronautics piece
             .itemOut('allthetweaks:atm_star')
 
     //ATM Fragments
