@@ -177,6 +177,8 @@ def server_pack(files):
     for top in SERVER_TOPS:
         if os.path.isdir(os.path.join(ov, top)):
             shutil.copytree(os.path.join(ov, top), os.path.join(root, top))
+    if os.path.isfile(os.path.join(ov, "server-icon.png")):   # the server list icon
+        shutil.copy2(os.path.join(ov, "server-icon.png"), os.path.join(root, "server-icon.png"))
     fill = {"nf": NEOFORGE, "ver": APP_VERSION, "n": kept, "left": "\n".join("  - " + x for x in left)}
     with open(os.path.join(root, "startserver.bat"), "w", encoding="ascii", newline="\r\n") as f:
         f.write(START_BAT % fill)
