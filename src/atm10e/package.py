@@ -4,6 +4,11 @@ Both are built from pack/ (run `run.bat build` first). The server pack's mods ar
 manifest's exact files, copied from the source instances where they are already on disk,
 minus client-only mods: CurseForge tags the file Client and not Server, and the jar
 registers no blocks or recipes (a content mod is never left off the server).
+
+When the mod list is the same as an earlier release's, it also writes a patch zip: just the
+override files that changed since the oldest release with that mod list, laid out to be
+extracted straight into a CurseForge profile folder. Friends on any of those releases update
+in seconds instead of re-importing.
 """
 import html
 import json
@@ -211,9 +216,70 @@ def stamp_version():
                     f.write(t2)
 
 
+def _vkey(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def _mods(z):
+    return sorted((f["projectID"], f["fileID"]) for f in json.loads(z.read("manifest.json"))["files"])
+
+
+def patch_zip():
+    """Patch from the oldest earlier release with the same mods to this one, or None.
+
+    A patch can add and replace files but not delete them, so files gone since the baseline
+    are listed in the readme for removing by hand."""
+    cur_path = os.path.join(settings.DIST, "ATM10E-%s.zip" % APP_VERSION)
+    pat = re.compile(r"^ATM10E-(\d+\.\d+\.\d+)\.zip$")
+    older = sorted((m.group(1) for m in map(pat.match, os.listdir(settings.DIST))
+                    if m and _vkey(m.group(1)) < _vkey(APP_VERSION)), key=_vkey, reverse=True)
+    with zipfile.ZipFile(cur_path) as cur:
+        mods = _mods(cur)
+        base = None
+        for v in older:   # newest first; walk back while the mod list stays the same
+            with zipfile.ZipFile(os.path.join(settings.DIST, "ATM10E-%s.zip" % v)) as z:
+                if _mods(z) != mods:
+                    break
+            base = v
+        if not base:
+            print("package: no patch zip: the mods changed since %s, so friends re-import the full zip"
+                  % (older[0] if older else "the last release"))
+            return None
+        with zipfile.ZipFile(os.path.join(settings.DIST, "ATM10E-%s.zip" % base)) as old:
+            def files(z):
+                return {i.filename[len("overrides/"):]: i for i in z.infolist()
+                        if i.filename.startswith("overrides/") and not i.is_dir()}
+            new_f, old_f = files(cur), files(old)
+            changed = sorted(n for n, i in new_f.items()
+                             if n not in old_f or old_f[n].CRC != i.CRC or old_f[n].file_size != i.file_size
+                             or cur.read(i) != old.read(old_f[n]))
+            gone = sorted(set(old_f) - set(new_f))
+            out = os.path.join(settings.DIST, "ATM10E-%s-patch.zip" % APP_VERSION)
+            readme = "ATM10E-%s-patch.txt" % APP_VERSION
+            note = [
+                "ATM10E %s patch, for a profile on ATM10E %s or later." % (APP_VERSION, base),
+                "",
+                "1. In CurseForge, right-click the ATM10E profile and choose Open Folder.",
+                "2. Extract this zip into that folder. Replace the files when asked.",
+                "3. Start the game. The title bar should say %s." % APP_VERSION,
+                "",
+                "On a version older than %s? Import the full ATM10E-%s.zip instead." % (base, APP_VERSION),
+            ]
+            if gone:
+                note += ["", "Also delete these files from the profile folder:"] + ["  " + g for g in gone]
+            with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+                for n in changed:
+                    z.writestr(n, cur.read(new_f[n]))
+                z.writestr(readme, "\r\n".join(note) + "\r\n")
+    print("package: %s (%d changed file(s), %d to delete, from %s, %d KB)"
+          % (os.path.relpath(out, settings.ROOT), len(changed), len(gone), base, os.path.getsize(out) // 1024))
+    return out
+
+
 def build():
     stamp_version()
     files = chosen_files()
     curseforge_zip(files)
+    patch_zip()
     _, left = server_pack(files)
     print("package: client-only, not on the server: " + ", ".join(left))

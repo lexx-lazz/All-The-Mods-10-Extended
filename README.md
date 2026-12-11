@@ -45,6 +45,22 @@ from the AllTheMods team and must not be redistributed publicly.
    CurseForge downloads every mod itself; the zip holds the mod list and the pack's files.
 3. Give it 10–12 GB of RAM in the profile's settings. More than that makes it slower.
 
+### Updating
+
+CurseForge can't update an imported profile from a newer zip, so each release says which kind
+of update it is:
+
+- **Patch** (`ATM10E-<version>-patch.zip`, a few hundred KB): the mods are unchanged and only
+  configs, quests or scripts changed. Right-click the profile in CurseForge, choose
+  **Open Folder**, and extract the patch there, replacing files. Settings, keybinds and maps
+  stay. The text file inside says which versions it applies to.
+- **Full import**: the mods changed, so import the new `ATM10E-<version>.zip` as a new profile.
+  To keep your settings, copy `options.txt`, `servers.dat` and the `journeymap` folder over from
+  the old profile's folder.
+
+`run.bat package` writes the patch whenever the mod list matches an earlier release in `dist/`.
+It covers every release back to the last mod change.
+
 The server pack, `ATM10E-<version>-server.zip` from `run.bat package`, unpacks into a folder with
 start scripts for Windows and Linux. The first run installs NeoForge; see its
 `README-server.txt`. Players need the client zip of the same version.

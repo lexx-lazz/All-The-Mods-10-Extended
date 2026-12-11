@@ -10,13 +10,13 @@
 	images: [
 		{
 			corner: 1b
-			height: 5.0d
+			height: 5.6d
 			id: "4DCA427C4A2193B3"
-			image: "atm:textures/logo.png"
+			image: "atm10e:textures/logo.png"
 			rotation: 8.0d
 			width: 5.0d
 			x: 0.0d
-			y: -4.5d
+			y: -5.0d
 		}
 		{
 			click_action: "open_uri:https://discord.gg/allthemods"
@@ -31,7 +31,7 @@
 	]
 	order_index: 0
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: []
 	quests: [
 		{
 			icon: {
@@ -39,18 +39,22 @@
 			}
 			icon_scale: 0.9d
 			id: "3BC0A50886A3222B"
-			rewards: [{
-				id: "4956CB79E44FB523"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "4956CB79E44FB523"
+					type: "xp"
+					xp: 10
+				}
+			]
 			shape: "pentagon"
 			size: 3.0d
-			tasks: [{
-				dimension: "minecraft:overworld"
-				id: "33218EFDD498E9DB"
-				type: "dimension"
-			}]
+			tasks: [
+				{
+					dimension: "minecraft:overworld"
+					id: "33218EFDD498E9DB"
+					type: "dimension"
+				}
+			]
 			x: 0.0d
 			y: -0.49642857142856656d
 		}
@@ -60,17 +64,21 @@
 			}
 			id: "3708A4780ACEB34E"
 			min_width: 250
-			rewards: [{
-				id: "4A56DF6E0204666C"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "4A56DF6E0204666C"
+					type: "xp"
+					xp: 10
+				}
+			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "52BB142F044075B4"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "52BB142F044075B4"
+					type: "checkmark"
+				}
+			]
 			x: 2.5d
 			y: -0.5d
 		}
@@ -83,17 +91,21 @@
 			}
 			id: "7658C1C663394E85"
 			min_width: 350
-			rewards: [{
-				id: "5007C73E170C4FF6"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "5007C73E170C4FF6"
+					type: "xp"
+					xp: 10
+				}
+			]
 			shape: "rsquare"
 			size: 1.5d
-			tasks: [{
-				id: "10A16F89D4AD238D"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "10A16F89D4AD238D"
+					type: "checkmark"
+				}
+			]
 			x: -2.5d
 			y: -0.5d
 		}
@@ -105,16 +117,20 @@
 				id: "ftbquests:custom_icon"
 			}
 			id: "0C93D7A607AB8B83"
-			rewards: [{
-				id: "1B044C35466AFAEF"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "1B044C35466AFAEF"
+					type: "xp"
+					xp: 10
+				}
+			]
 			size: 1.5d
-			tasks: [{
-				id: "103C42C743E2A2DB"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "103C42C743E2A2DB"
+					type: "checkmark"
+				}
+			]
 			x: 4.5d
 			y: -0.5d
 		}
@@ -126,16 +142,20 @@
 				id: "ftbquests:custom_icon"
 			}
 			id: "5AC1BE754210429E"
-			rewards: [{
-				id: "101D2FD24AB845AC"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "101D2FD24AB845AC"
+					type: "xp"
+					xp: 10
+				}
+			]
 			size: 1.5d
-			tasks: [{
-				id: "4F13A02FB0055A62"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "4F13A02FB0055A62"
+					type: "checkmark"
+				}
+			]
 			x: -4.5d
 			y: -0.5d
 		}
@@ -156,6 +176,23 @@
 			]
 			x: 0.0d
 			y: 4.5d
+		}
+		{
+			id: "645B9646A9323949"
+			icon: {
+				id: "allthetweaks:atm_star"
+			}
+			shape: "gear"
+			size: 2.0d
+			x: 0.0d
+			y: 3.0d
+			dependencies: ["3BC0A50886A3222B"]
+			tasks: [
+				{
+					id: "2103DD15D779CF7F"
+					type: "checkmark"
+				}
+			]
 		}
 	]
 }

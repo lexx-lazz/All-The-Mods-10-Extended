@@ -7098,8 +7098,14 @@
 	quest.3BB39CC4E8F40B67.quest_subtitle: "1,2... 1,2"
 	quest.3BB3AA6C29285837.quest_desc: ["Buffs:\\n\\n - Absorption II (3:00)\\n - Speed II (3:00)"]
 	quest.3BB3AA6C29285837.title: "&2Prudentium Apple"
-	quest.3BC0A50886A3222B.quest_desc: ["ATM10 is a kitchensink pack that allows you to explore the world of modded Minecraft in your own way!\\n\\nIf you have any questions or issues, feel free to join the ATM discord!"]
-	quest.3BC0A50886A3222B.title: "&dWelcome to All The Mods 10!"
+	quest.3BC0A50886A3222B.quest_desc: [
+		"&6ATM10E&r puts three packs together: &6All the Mods 10&r, &bATM10 Aeronautics&r and &cAll the Mons&r. Their mods and their quest chapters are all here, in one book."
+		""
+		"Play it your own way. The goal at the end is the &6Extended ATM Star&r: the quest below explains it."
+		""
+		"&7ATM10E is a private pack, so ask about it in our own Discord. The ATM Discord only supports ATM10."
+	]
+	quest.3BC0A50886A3222B.title: "&dWelcome to All The Mods 10 Extended!"
 	quest.3BC94B0B922C0708.quest_desc: ["These are crafting ingredients for stuff that does importing, whether it be items, fluids, or energy."]
 	quest.3BD304D851F49EC0.quest_subtitle: "Elderberry + Silver Fir"
 	quest.3BD73FEAE853D350.quest_desc: [" Legends speak of hunters who trusted not only their &cown hands&r but the &2fangs of their companions&r. Their &cleather belts&r, adorned with &2bone charms&r, carry the memory of countless battles fought together. \\n\\n- &lIt has 1 ability: \\n\\n &5Pack&r: \\n Increases the damage dealt by the relic wearer’s &cpets&r. \\n\\n- A &6relic&r for hunters who trust their pack… and make every companion &cstrike count&r."]
@@ -11551,6 +11557,19 @@
 	quest.643FB1A3ED0EA9EC.quest_subtitle: "Where Fluid comes and goes"
 	quest.643FB1A3ED0EA9EC.title: "Valves"
 	quest.645380EA38544D3B.title: "&bGlacite Shovel"
+	quest.645B9646A9323949.quest_desc: [
+		"ATM10E ends with the &6Extended ATM Star&r. You make it on the &6Star Altar&r with ATM10's recipe, plus one part from each of the other two packs:"
+		""
+		"&5Master Ball&r: the &cAll the Mons&r part. The &5Master Ball&r chapter in the &cCobblemon&r group shows how to craft one."
+		""
+		"&bAeronautic Core&r: the &bAeronautics&r part, an ATM10E item built from late-game airship parts in a &6Mechanical Crafter&r."
+		""
+		"Follow &aChapter 3: The ATM Star&r. Both new parts have their own quests beside the Star."
+		""
+		"All the Mons' &ePika Star&r stays as a separate capstone of its own."
+	]
+	quest.645B9646A9323949.quest_subtitle: "The goal at the end of ATM10E"
+	quest.645B9646A9323949.title: "&6The Extended ATM Star"
 	quest.6474FE12450A4A7D.quest_desc: [
 		"The &5Throne Pillar&r looks similar to a &6&lHive Pillar&r but this one is well decorated with &5Crystals&r, Webs, and &6Honeycombs&r in eloquent designs. \\n\\nIn the middle of the &5Pillar&r is the Throne Room where you will meet..."
 		"{image:atm:textures/questpics/bumblezone/bumble_throne.png width:200 height:100 align:center}"

@@ -283,6 +283,61 @@ def place_free(chapter, quest, near=None):
 
 
 # ------------------------------------------------------------------ build --
+WELCOME_CHAPTER = "5B00676D79306EA2"     # ATM10's "Welcome" page, first in the book
+WELCOME_HOME = "3BC0A50886A3222B"        # its "Welcome to All The Mods 10!" quest
+WELCOME_LOGO = "4DCA427C4A2193B3"        # its logo image
+LOGO = ("atm10e:textures/logo.png", 5.0, 5.6)   # made by tools/make_logo.py, 490x547
+
+
+def extend_welcome(chapters, lang, used, log):
+    """The welcome page names ATM10E, shows its logo and explains the Extended ATM Star.
+
+    `chapters` maps chapter id -> {"data": ..., "dirty": ...}, as build() keeps them."""
+    wc = chapters[WELCOME_CHAPTER]
+    for im in wc["data"].get("images", []):
+        if im["id"] == WELCOME_LOGO:
+            im["image"] = LOGO[0]
+            im["width"], im["height"] = snbt.Num("%.1fd" % LOGO[1]), snbt.Num("%.1fd" % LOGO[2])
+            im["y"] = snbt.Num("-5.0d")
+    lang["quest.%s.title" % WELCOME_HOME] = "&dWelcome to All The Mods 10 Extended!"
+    lang["quest.%s.quest_desc" % WELCOME_HOME] = [
+        "&6ATM10E&r puts three packs together: &6All the Mods 10&r, &bATM10 Aeronautics&r and "
+        "&cAll the Mons&r. Their mods and their quest chapters are all here, in one book.",
+        "",
+        "Play it your own way. The goal at the end is the &6Extended ATM Star&r: the quest below explains it.",
+        "",
+        "&7ATM10E is a private pack, so ask about it in our own Discord. The ATM Discord only supports ATM10.",
+    ]
+    star_id = new_id("quest/extended_star_intro", used)
+    intro = {
+        "id": star_id, "icon": {"id": "allthetweaks:atm_star"}, "shape": "gear", "size": snbt.Num("2.0d"),
+        "x": snbt.Num("0.0d"), "y": snbt.Num("3.0d"), "dependencies": [WELCOME_HOME],
+        "tasks": [{"id": new_id("task/extended_star_intro", used), "type": "checkmark"}],
+    }
+    wc["data"]["quests"].append(intro)
+    place_free(wc["data"], intro, near=(0.0, 3.0))
+    lang["quest.%s.title" % star_id] = "&6The Extended ATM Star"
+    lang["quest.%s.quest_subtitle" % star_id] = "The goal at the end of ATM10E"
+    lang["quest.%s.quest_desc" % star_id] = [
+        "ATM10E ends with the &6Extended ATM Star&r. You make it on the &6Star Altar&r with ATM10's recipe, "
+        "plus one part from each of the other two packs:",
+        "",
+        "&5Master Ball&r: the &cAll the Mons&r part. The &5Master Ball&r chapter in the &cCobblemon&r group "
+        "shows how to craft one.",
+        "",
+        "&bAeronautic Core&r: the &bAeronautics&r part, an ATM10E item built from late-game airship parts "
+        "in a &6Mechanical Crafter&r.",
+        "",
+        "Follow &aChapter 3: The ATM Star&r. Both new parts have their own quests beside the Star.",
+        "",
+        "All the Mons' &ePika Star&r stays as a separate capstone of its own.",
+    ]
+    wc["dirty"] = True
+    log.append("welcome    ATM10E logo, welcome text, Extended Star quest %s at %s, %s"
+               % (star_id, intro["x"], intro["y"]))
+    return star_id
+
+
 def find_quest(chapters, qid):
     for cid, c in chapters.items():
         for q in c["data"].get("quests", []):
@@ -436,6 +491,9 @@ def build():
 
     lang["file.0000000000000001.title"] = "All The Mods 10 Extended"
     lang["chapter_group.52E24F4D0DDFF37E.title"] = "&cCobblemon"
+
+    # 5b. welcome page: ATM10E logo, ATM10E welcome, the Extended ATM Star explained
+    extend_welcome(chapters, lang, used, log)
 
     # 6. groups and chapter placement
     groups = list(base.groups)
