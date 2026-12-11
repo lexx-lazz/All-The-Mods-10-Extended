@@ -44,6 +44,9 @@ from the AllTheMods team and must not be redistributed publicly.
 2. In CurseForge, open **Minecraft → Create Custom Profile → Import**, and pick the zip.
    CurseForge downloads every mod itself; the zip holds the mod list and the pack's files.
 3. Give it 10–12 GB of RAM in the profile's settings. More than that makes it slower.
+4. Optional: give the profile the ATM10E picture. CurseForge keeps profile pictures in its own
+   app folder, so a pack can't set one; `ATM10E-icon.png` comes in the profile folder to pick
+   from CurseForge's change-picture option.
 
 ### Updating
 
