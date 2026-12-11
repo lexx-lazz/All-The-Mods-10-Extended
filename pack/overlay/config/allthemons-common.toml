@@ -1,0 +1,44 @@
+#The number of ticks between breeding/egg laying attempts in a pasture. This value is divided by the number of rbeedable pokemon pairs in the pasture. The value is affected by the pasture_block_update_ticks Cobblemon config.
+# Default: 12000
+# Range: > 40
+breedingCooldown = 12000
+#The average number of ticks a Pokemon holding a Mirror Herb in a pasture takes to learn an egg move from another Pokemon in the same pasture. Each pasture check has a matching chance, so individual waits vary. 24000 is one Minecraft day.
+# Default: 24000
+# Range: > 1
+mirrorHerbAverageTicks = 24000
+#A multiplier for xp gained from capturing pokemon
+# Default: 20
+# Range: > 0
+captureXPMultiplier = 20
+#How long it takes for eggs to hatch. This value is multiplied by the egg level.
+# Default: 6000
+# Range: > 1
+eggIncubationTime = 6000
+#Replace vanilla animal spawns with mons for maximum immersional damage
+replaceAnimalSpawn = false
+#Shows the number of pokemon in a players pokedex next to their name in chat
+showDexCounterInChat = true
+#Show a chat message to the player when a special pokemon spawns nearby.
+spawnNotifications = true
+#Also show special spawn notifications to every player within this many blocks of the pokemon. At 0 only the player the spawn was attributed to is notified, which when players are close together is usually only one of them.
+# Default: 0
+# Range: 0 ~ 512
+spawnNotificationRadius = 0
+#Expose Campfire Pots and Stove Pots inventory capabilities.
+potsCapabilities = true
+#Multiplier applied to the distance-based catch timer for the deoxys crystal minigame. Default 1.0 yields 2s for short teleports and 5s for long ones; raise to give the player more time, lower to make it harder.
+# Default: 1.0
+# Range: 0.1 ~ 10.0
+deoxysCatchTimerModifier = 1.0
+#Forge Energy produced per tick by each Pokemon on a Pika Power block, multiplied by its level. At the default of 100, eight level 100 Pikachu generate 80,000 FE/t.
+# Default: 100
+# Range: 0 ~ 1000000
+pikaPowerFePerLevel = 100
+#How much Forge Energy a Pika Power block can hold.
+# Default: 100000000
+# Range: > 1000
+pikaPowerCapacity = 100000000
+#Maximum Forge Energy per tick that can be drawn from the bottom of a Pika Power block.
+# Default: 2000000
+# Range: > 1
+pikaPowerMaxExtract = 2000000
