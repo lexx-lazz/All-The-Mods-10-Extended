@@ -41,6 +41,48 @@ def extra_jar(x):
     return p
 
 
+NAME_MOD = "ATM10E.jar"   # fixed name: a patch can replace a file but never delete an old one
+NAME_MOD_TOML = """modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All rights reserved"
+
+[[mods]]
+modId="atm10e"
+version="%(ver)s"
+displayName="ATM10E"
+authors="lexx-lazz"
+logoFile="atm10e_logo.png"
+description='''All The Mods 10 Extended %(ver)s. Gives the pack's own blocks and items (the Poke Ward, Mob Ward,
+Aeronautic Core, Extended ATM Star...) a mod name, so JEI and Jade show ATM10E. Holds no code: the content
+itself comes from the pack's KubeJS scripts.'''
+
+[[dependencies.atm10e]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+"""
+
+
+def name_mod():
+    """Write overrides/mods/ATM10E.jar, a code-free NeoForge mod whose only job is the display name
+    ATM10E. KubeJS registers the atm10e: blocks and items, but with no mod behind that namespace
+    JEI shows "Atm10e" and Jade "atm10e". Fixed timestamps, so the same version gives the same bytes."""
+    out = os.path.join(settings.PACK, "overrides", "mods", NAME_MOD)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    logo = os.path.join(settings.PACK, "overlay", "kubejs", "assets", "atm10e", "textures", "logo.png")
+    parts = [("META-INF/neoforge.mods.toml", (NAME_MOD_TOML % {"ver": APP_VERSION}).encode()),
+             ("pack.mcmeta", b'{"pack": {"description": "ATM10E", "pack_format": 34}}\n')]
+    with open(logo, "rb") as f:
+        parts.append(("atm10e_logo.png", f.read()))
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts:
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+    print("package: %s (%d bytes)" % (os.path.relpath(out, settings.ROOT), os.path.getsize(out)))
+    return out
+
+
 def chosen_files():
     """projectID -> addon record of the file the manifest names, from the source instances."""
     s = settings.load()
@@ -174,6 +216,10 @@ def server_pack(files):
         shutil.copy2(a["_path"], os.path.join(root, "mods", a["installedFile"]["fileNameOnDisk"]))
         kept += 1
     ov = os.path.join(settings.PACK, "overrides")
+    for fn in sorted(os.listdir(os.path.join(ov, "mods"))) if os.path.isdir(os.path.join(ov, "mods")) else []:
+        if fn.endswith(".jar"):   # ATM10E's own jars (the name mod), not on CurseForge
+            shutil.copy2(os.path.join(ov, "mods", fn), os.path.join(root, "mods", fn))
+            kept += 1
     for top in SERVER_TOPS:
         if os.path.isdir(os.path.join(ov, top)):
             shutil.copytree(os.path.join(ov, top), os.path.join(root, top))
@@ -284,10 +330,21 @@ def patch_zip():
     return out
 
 
+def _make_updater():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_updater", os.path.join(settings.ROOT, "tools", "make_updater.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+
 def build():
     stamp_version()
+    name_mod()
+    _make_updater().build_online()   # Update-ATM10E.bat: in every profile and on the release page
     files = chosen_files()
     curseforge_zip(files)
-    patch_zip()
+    patch_zip()   # Update-ATM10E.bat downloads this from the release
     _, left = server_pack(files)
     print("package: client-only, not on the server: " + ", ".join(left))

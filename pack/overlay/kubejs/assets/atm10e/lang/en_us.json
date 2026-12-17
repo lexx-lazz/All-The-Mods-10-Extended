@@ -7,5 +7,7 @@
   "item.atm10e.ion_drive": "Ion Drive",
   "item.atm10e.levitation_matrix": "Levitation Matrix",
   "item.atm10e.power_plant": "Power Plant",
-  "item.atm10e.stabilizer_array": "Gyro Stabilizer Array"
+  "item.atm10e.stabilizer_array": "Gyro Stabilizer Array",
+  "jade.modName.atm10e": "ATM10E",
+  "modmenu.nameTranslation.atm10e": "ATM10E"
 }

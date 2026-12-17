@@ -1,6 +1,12 @@
 [
   {
-    "mobsfrombiome": "creature",
+    "mob": [
+      "minecraft:cow",
+      "minecraft:pig",
+      "minecraft:sheep",
+      "minecraft:chicken",
+      "minecraft:horse"
+    ],
     "persecond": 0.2,
     "attempts": 24,
     "amount": { "minimum": 2, "maximum": 4, "groupdistance": 6 },
@@ -10,7 +16,7 @@
       "maxdist": 72,
       "minheight": 40,
       "maxheight": 320,
-      "maxthis": 50
+      "maxthis": 12
     }
   }
 ]

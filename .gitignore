@@ -87,3 +87,6 @@ Thumbs.db
 # alone holds everything the CurseForge import zip needs.
 # Test servers and their worlds.
 /scratch/
+
+# Built by `run.bat package` (the ATM10E name mod); no jars in git
+/pack/overrides/mods/

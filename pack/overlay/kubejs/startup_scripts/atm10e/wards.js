@@ -9,7 +9,15 @@ StartupEvents.registry('block', allthemods => {
     .textures({
       torch: 'atm10e:block/poke_ward',
       torch_top: 'atm10e:block/poke_ward_top',
-      particle: 'atm10e:block/poke_ward'
+      particle: 'atm10e:block/poke_ward',
+      // .box() makes KubeJS add its own element to the model, textured #north..#down; without
+      // these the placed ward shows the missing texture.
+      north: 'atm10e:block/poke_ward',
+      south: 'atm10e:block/poke_ward',
+      east: 'atm10e:block/poke_ward',
+      west: 'atm10e:block/poke_ward',
+      up: 'atm10e:block/poke_ward_top',
+      down: 'atm10e:block/poke_ward'
     })
     .box(6, 0, 6, 10, 16, 10)
     .notSolid()
@@ -26,7 +34,15 @@ StartupEvents.registry('block', allthemods => {
     .textures({
       torch: 'atm10e:block/mob_ward',
       torch_top: 'atm10e:block/mob_ward_top',
-      particle: 'atm10e:block/mob_ward'
+      particle: 'atm10e:block/mob_ward',
+      // .box() makes KubeJS add its own element to the model, textured #north..#down; without
+      // these the placed ward shows the missing texture.
+      north: 'atm10e:block/mob_ward',
+      south: 'atm10e:block/mob_ward',
+      east: 'atm10e:block/mob_ward',
+      west: 'atm10e:block/mob_ward',
+      up: 'atm10e:block/mob_ward_top',
+      down: 'atm10e:block/mob_ward'
     })
     .box(6, 0, 6, 10, 16, 10)
     .notSolid()

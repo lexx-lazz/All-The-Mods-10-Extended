@@ -12,6 +12,7 @@
 const $ATM10E_FinalizeSpawnEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent')
 const $ATM10E_BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const $ATM10E_BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+const $ATM10E_ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
 const ATM10E_WARD_RADIUS = 64
 const ATM10E_WARD_KEY = 'atm10e_wards'
@@ -68,8 +69,11 @@ function atm10eWardKind(blockId) {
   return null
 }
 
+// KubeJS hides Level.dimension(); its `dimension` property is the dimension id.
 function atm10eWardDim(level) {
-  return String(level.dimension().location())
+  let d = level.dimension
+  if (d && typeof d.location === 'function') d = d.location()
+  return String(d)
 }
 
 // Lists are replaced, never edited in place, so a spawn check on a worldgen thread always
@@ -139,25 +143,48 @@ function atm10eWardCovers(kind, level, x, y, z) {
 }
 
 // Mob Ward: vanilla and other non-Pokemon passive mobs, natural and worldgen spawns.
+// KubeJS replaces Entity.getType() with the type's id string, so the EntityType (for its
+// category) is looked up from the registry by that id. Any error lets the spawn go ahead:
+// this handler runs inside the server tick, where a throw crashes the whole server.
 NativeEvents.onEvent($ATM10E_FinalizeSpawnEvent, event => {
-  let type = String(event.getSpawnType().name())
-  if (type != 'NATURAL' && type != 'CHUNK_GENERATION') return
-  let entity = event.getEntity()
-  let category = String(entity.getType().getCategory().name())
-  if (category == 'MONSTER' || category == 'MISC') return
-  if (String($ATM10E_BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())) == 'cobblemon:pokemon') return
-  let level = event.getLevel().getLevel()
-  if (atm10eWardCovers('mob', level, event.getX(), event.getY(), event.getZ())) {
-    event.setSpawnCancelled(true)
+  try {
+    let type = String(event.getSpawnType().name())
+    if (type != 'NATURAL' && type != 'CHUNK_GENERATION') return
+    let entity = event.getEntity()
+    let id = String(entity.getType())
+    if (id == 'cobblemon:pokemon') return
+    let entityType = $ATM10E_BuiltInRegistries.ENTITY_TYPE.get($ATM10E_ResourceLocation.parse(id))
+    let category = String(entityType.getCategory().name())
+    if (category == 'MONSTER' || category == 'MISC') return
+    let level = event.getLevel().getLevel()
+    if (atm10eWardCovers('mob', level, event.getX(), event.getY(), event.getZ())) {
+      event.setSpawnCancelled(true)
+    }
+  } catch (err) {
+    console.error('[ATM10E] Mob Ward check failed: ' + err)
   }
 })
 
 // Poke Ward: Cobblemon's own spawn event, as Torchmaster's Cobblemon compat uses it. The hook
 // itself is made once in startup_scripts/atm10e/wards.js; this installs the check it calls.
+// The hook in startup_scripts logs every failure, so a broken check must not throw: it logs once
+// a minute at most and lets the spawn go ahead.
+let atm10ePokeErrorAt = 0
 global.atm10eWardState.pokeCheck = spawnEvent => {
-  let entity = spawnEvent.getEntity()
-  if (!entity.getPokemon().isWild()) return
-  if (atm10eWardCovers('poke', entity.level(), entity.getX(), entity.getY(), entity.getZ())) {
-    spawnEvent.cancel()
+  try {
+    if (atm10eWards && atm10eWards.poke.length == 0) return   // no Poke Ward anywhere
+    let entity = spawnEvent.getEntity()
+    if (!entity.getPokemon().isWild()) return
+    // KubeJS hides Entity.level(); its getLevel() (property `level`) returns the same Level.
+    let level = entity.getLevel()
+    if (atm10eWardCovers('poke', level, entity.getX(), entity.getY(), entity.getZ())) {
+      spawnEvent.cancel()
+    }
+  } catch (err) {
+    let now = Date.now()
+    if (now - atm10ePokeErrorAt > 60000) {
+      atm10ePokeErrorAt = now
+      console.error('[ATM10E] Poke Ward check failed (repeats hidden for a minute): ' + err)
+    }
   }
 }

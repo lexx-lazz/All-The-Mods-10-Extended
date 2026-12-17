@@ -50,19 +50,28 @@ from the AllTheMods team and must not be redistributed publicly.
 
 ### Updating
 
-CurseForge can't update an imported profile from a newer zip, so each release says which kind
-of update it is:
+Close Minecraft, then run the updater in your ATM10E profile folder (in CurseForge,
+right-click the profile and choose **Open Folder**). It gets the newest release from this page
+and installs it. Settings, keybinds and maps stay.
 
-- **Patch** (`ATM10E-<version>-patch-extract-into-profile.zip`, under 1 MB, never imported):
-  the mods are unchanged and only configs, quests or scripts changed. Right-click the profile
-  in CurseForge, choose **Open Folder**, and extract the patch there, replacing files. Settings, keybinds and maps
-  stay. The text file inside says which versions it applies to.
-- **Full import**: the mods changed, so import the new `ATM10E-<version>.zip` as a new profile.
-  To keep your settings, copy `options.txt`, `servers.dat` and the `journeymap` folder over from
-  the old profile's folder.
+- **Windows:** double-click **`Update-ATM10E.bat`**.
+- **Mac:** open Terminal, type `bash` and a space, drag **`Update-ATM10E.command`** into the
+  Terminal window, and press Return. (Double-clicking it doesn't work: macOS blocks downloaded
+  scripts.)
 
-`run.bat package` writes the patch whenever the mod list matches an earlier release in `dist/`.
-It covers every release back to the last mod change.
+- **No updater in your profile?** Profiles from before 1.0.1 don't have one. Download
+  `Update-ATM10E.bat` (Windows) or `Update-ATM10E.command` (Mac) from the latest release and
+  run it once from wherever it downloaded to. It updates you and puts both in your profile for
+  next time.
+- **"It has to be imported fresh"?** That release adds or changes mods, which CurseForge only
+  takes from a new import. The updater opens the download page: import the new
+  `ATM10E-<version>.zip` as a new profile. To keep your settings, copy `options.txt`,
+  `servers.dat` and the `journeymap` folder over from the old profile's folder.
+- **Windows says "Windows protected your PC"?** It does that for any downloaded .bat. Click
+  **More info**, then **Run anyway**.
+
+The `ATM10E-<version>-patch-extract-into-profile.zip` on each release is what the updater
+downloads. You don't need to touch it.
 
 The server pack, `ATM10E-<version>-server.zip` from `run.bat package`, unpacks into a folder with
 start scripts for Windows and Linux. The first run installs NeoForge; see its
